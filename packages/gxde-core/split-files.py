@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 
 
-def category(path, libdir):
+def category(path, libdir, is_symlink=False):
     # Only .so symlinks directly in libdir are development files; plugin .so
     # files in subdirectories (gtk-3.0/modules, qt6/plugins, gxde-dock/plugins,
     # ...) are runtime payloads.
@@ -13,7 +13,7 @@ def category(path, libdir):
             or path.startswith('/usr/share/pkgconfig/')
             or path.startswith(f'{libdir}/cmake/') or path.startswith(f'{libdir}/pkgconfig/')
             or path.endswith(('.a', '.prl'))
-            or (parent == libdir and path.endswith('.so'))):
+            or (parent == libdir and path.endswith('.so') and is_symlink)):
         return 'devel'
     return 'runtime'
 
@@ -57,7 +57,7 @@ def main():
         manifest = ('%dir ' if file.is_dir() and not file.is_symlink() else '') + f'"{path}"'
         if path.startswith('/etc/') and file.is_file() and not file.is_symlink():
             manifest = '%config(noreplace) ' + manifest
-        groups[category(path, str(libdir))].append(manifest)
+        groups[category(path, str(libdir), file.is_symlink())].append(manifest)
     for name, paths in groups.items():
         if not paths:
             if name == 'devel':

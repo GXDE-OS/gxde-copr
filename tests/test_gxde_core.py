@@ -123,13 +123,17 @@ class Split(unittest.TestCase):
     def test_devel_files_separated_from_runtime(self):
         libdir = '/usr/lib64'
         self.assertEqual(split.category('/usr/include/gxde-dock/dock.h', libdir), 'devel')
-        self.assertEqual(split.category('/usr/lib64/libgxde-dock.so', libdir), 'devel')
+        self.assertEqual(
+            split.category('/usr/lib64/libgxde-dock.so', libdir, is_symlink=True),
+            'devel')
         self.assertEqual(split.category('/usr/lib64/cmake/gxde-dock/gxde-dockConfig.cmake', libdir), 'devel')
         self.assertEqual(split.category('/usr/lib64/pkgconfig/gxde-dock.pc', libdir), 'devel')
         self.assertEqual(split.category('/usr/lib64/libgxde-dock.so.1', libdir), 'runtime')
         self.assertEqual(split.category('/usr/bin/gxde-dock', libdir), 'runtime')
         self.assertEqual(split.category('/usr/share/icons/gxde/apps/48/test.png', libdir), 'runtime')
-        self.assertEqual(split.category('/usr/lib64/librofd_ffi.so', libdir), 'devel')
+        self.assertEqual(
+            split.category('/usr/lib64/librofd_ffi.so', libdir, is_symlink=True),
+            'devel')
         self.assertEqual(split.category('/usr/lib64/librofd_ffi.so.0.4.3', libdir), 'runtime')
 
     def test_static_libs_and_prl_are_devel(self):
@@ -148,8 +152,13 @@ class Split(unittest.TestCase):
         self.assertEqual(
             split.category('/usr/lib64/gxde-dock/plugins/libtray.so', libdir),
             'runtime')
-        # devel symlink directly in libdir stays devel
-        self.assertEqual(split.category('/usr/lib64/libtest.so', libdir), 'devel')
+        # Only a real linker symlink directly in libdir belongs in -devel.
+        self.assertEqual(
+            split.category('/usr/lib64/libtest.so', libdir, is_symlink=True),
+            'devel')
+        self.assertEqual(
+            split.category('/usr/lib64/libdeepin-qdbus-service.so', libdir),
+            'runtime')
 
 
 class Prepare(unittest.TestCase):

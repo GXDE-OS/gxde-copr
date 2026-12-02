@@ -2,6 +2,16 @@
 
 当前新增源码补丁：**2 项**。
 
+## 未版本化运行库误入 devel 的拆分修正（Release 6）
+
+- `libxdg-desktop-portal-gxde-wayland.so` 是真实 ELF 共享库，不是指向带 SONAME
+  文件的开发链接；运行时 `xdg-desktop-portal-gxde` 直接依赖它。
+- 旧拆分规则仅按 `.so` 后缀判断，将它放入 `gxde-infra-devel`，导致安装
+  `gxde-infra` 时 DNF 为满足 ELF 自动依赖而安装整个 devel 包及其 pkg-config
+  依赖链。
+- 新规则只有在 libdir 根目录的 `.so` **确实是符号链接**时才归入 devel；真实
+  ELF `.so` 归运行包。属于 RPM 文件拆分修正，**没有新增源码 patch**。
+
 ## 0002-locale-helper-fedora-archive.patch（Release 5）
 
 - 组件/tag：`gxde-api 4.0.6-arch2`，提交 `882473f93b6d`。

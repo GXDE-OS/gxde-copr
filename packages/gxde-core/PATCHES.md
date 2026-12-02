@@ -2,6 +2,16 @@
 
 当前新增源码补丁：**0 项**。
 
+## 未版本化运行库误入 devel 的拆分修正（2026-12-01）
+
+- `gxde-app-management` 所带 `libdeepin-qdbus-service.so` 是无版本号的真实 ELF
+  共享库，`gxde-search` 在运行时直接依赖它；它不是开发用 `.so` 符号链接。
+- 旧规则将 libdir 根目录下所有 `.so` 都放进 devel，导致安装 `gxde-core` 时
+  DNF 自动拉入 `gxde-app-management-devel`，再经 pkg-config 自动依赖拉入 DTK、
+  Qt、glib 等大量 devel 包。
+- 新规则检查文件类型：仅符号链接 `.so` 进入 devel，真实 ELF `.so` 留在运行
+  包。本轮将 `gxde-app-management` Release 提升到 2；**没有新增源码 patch**。
+
 ## 拆分结构（2026-10-20 起）
 
 历史单包 bundle 已按用途拆分为 **18 个功能包 + 1 个元包**，

@@ -29,7 +29,16 @@ class Infra(unittest.TestCase):
     def test_split_keeps_protocols_and_sdk_files_in_devel(self):
         libdir = '/usr/lib64'
         self.assertEqual(split.category('/usr/share/treeland-protocols/a.xml', libdir), 'devel')
-        self.assertEqual(split.category('/usr/lib64/libudisks2-qt6.so', libdir), 'devel')
+        self.assertEqual(
+            split.category('/usr/lib64/libudisks2-qt6.so', libdir, is_symlink=True),
+            'devel')
+        self.assertEqual(
+            split.category('/usr/lib64/libxdg-desktop-portal-gxde-wayland.so', libdir),
+            'runtime')
+        self.assertEqual(
+            split.category('/usr/lib64/qt6/plugins/libinfra-plugin.so', libdir,
+                           is_symlink=True),
+            'runtime')
         self.assertEqual(split.category('/usr/lib64/libudisks2-qt6.so.1', libdir), 'runtime')
         self.assertEqual(split.category('/usr/libexec/xdg-desktop-portal-gxde', libdir), 'runtime')
 
@@ -41,7 +50,7 @@ class Infra(unittest.TestCase):
             policy.write_text('[GXDE]\n')
             sdk = root / 'usr/lib64/libtest.so'
             sdk.parent.mkdir(parents=True)
-            sdk.write_text('')
+            sdk.symlink_to('libtest.so.1')
             subprocess.run([sys.executable, str(infra.sources.ROOT / 'packages/gxde-infra/split-files.py'),
                             str(root), '/usr/lib64'], cwd=tmp, check=True)
             runtime = (Path(tmp) / 'runtime.files').read_text()

@@ -4,14 +4,18 @@ from pathlib import Path
 import sys
 
 
-def category(path, libdir):
+def category(path, libdir, is_symlink=False):
+    parent = path.rsplit('/', 1)[0]
     if (path.startswith('/usr/include/') or path.startswith('/usr/share/gocode')
             or path.startswith('/usr/share/treeland-protocols/')
             or path.startswith('/usr/share/cmake/')
             or path.startswith('/usr/share/pkgconfig/')
             or path.startswith(f'{libdir}/cmake/') or path.startswith(f'{libdir}/pkgconfig/')
             or path.endswith(('.a', '.prl'))
-            or (path.startswith(libdir + '/') and path.endswith('.so'))):
+            # An unversioned .so belongs in -devel only when it is the usual
+            # linker symlink. Some GXDE projects install a real, unversioned
+            # ELF shared object that runtime programs load by this exact name.
+            or (parent == libdir and path.endswith('.so') and is_symlink)):
         return 'devel'
     return 'runtime'
 
@@ -41,7 +45,7 @@ def main():
         manifest = ('%dir ' if file.is_dir() and not file.is_symlink() else '') + f'"{path}"'
         if path.startswith('/etc/') and file.is_file() and not file.is_symlink():
             manifest = '%config(noreplace) ' + manifest
-        groups[category(path, str(libdir))].append(manifest)
+        groups[category(path, str(libdir), file.is_symlink())].append(manifest)
     for name, paths in groups.items():
         if not paths:
             raise ValueError(f'Empty RPM package: {name}')

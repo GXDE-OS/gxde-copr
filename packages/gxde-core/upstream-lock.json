@@ -421,7 +421,7 @@
     },
     "gxde-app-management": {
       "version": "1.0.22.1",
-      "release": 1,
+      "release": 2,
       "commits": {
         "gxde-app-installer": "e99bc0031dac15b4c5459d0511f0d1ca9e78345c",
         "gxde-app-upgrader": "0e2cb3ca90fdb0fce7e8284c2f780b23bb9b49df",
