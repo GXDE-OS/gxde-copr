@@ -29,6 +29,12 @@ class Infra(unittest.TestCase):
     def test_split_keeps_protocols_and_sdk_files_in_devel(self):
         libdir = '/usr/lib64'
         self.assertEqual(split.category('/usr/share/treeland-protocols/a.xml', libdir), 'devel')
+        self.assertEqual(split.category('/usr/lib/pkgconfig/libtest.pc', libdir), 'devel')
+        self.assertEqual(split.category('/usr/lib/libtest.so', libdir, is_symlink=True), 'devel')
+        self.assertEqual(split.category('/usr/lib/libtest.so.1', libdir), 'runtime')
+        self.assertEqual(split.category('/usr/share/gir-1.0/GnomeKeyring-1.0.gir', libdir), 'devel')
+        self.assertEqual(split.category('/usr/share/vala/vapi/gnome-keyring-1.vapi', libdir), 'devel')
+        self.assertEqual(split.category('/usr/lib64/girepository-1.0/GnomeKeyring-1.0.typelib', libdir), 'runtime')
         self.assertEqual(
             split.category('/usr/lib64/libudisks2-qt6.so', libdir, is_symlink=True),
             'devel')

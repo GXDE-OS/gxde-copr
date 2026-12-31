@@ -2,6 +2,12 @@
 
 当前新增源码补丁：**2 项**。
 
+## SDK 文件归属（Release 4）
+
+- 按原安装路径将 `/usr/lib/pkgconfig`、旧 `/usr/lib` 下的开发链接、GIR 源描述和
+  Vala 接口归入 `gxde-infra-devel`。保留运行时 typelib、版本化库及 Portal 的真实 ELF。
+- 仅调整 RPM 文件归属，无新增源码补丁。
+
 ## 未版本化运行库误入 devel 的拆分修正（Release 6）
 
 - `libxdg-desktop-portal-gxde-wayland.so` 是真实 ELF 共享库，不是指向带 SONAME

@@ -1,6 +1,6 @@
 {
   "version": "2026.12.27",
-  "release": 1,
+  "release": 4,
   "components": {
     "golang-gxde-dev": {
       "tag": "1.0.6",
