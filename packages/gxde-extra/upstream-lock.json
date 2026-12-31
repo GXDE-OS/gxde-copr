@@ -121,7 +121,7 @@
   },
   "gxde-log-viewer": {
     "version": "6.5.45",
-    "release": 2,
+    "release": 3,
     "tag": "6.5.45",
     "commit": "ebef8c46c7bb51e4909075078b55d184d1025801",
     "url": "https://codeload.github.com/GXDE-OS/deepin-log-viewer/tar.gz/ebef8c46c7bb51e4909075078b55d184d1025801",
@@ -129,7 +129,7 @@
   },
   "gxde-music": {
     "version": "4.0.2",
-    "release": 3,
+    "release": 4,
     "tag": "4.0.2",
     "commit": "6fb93d0e40c9bb4bdf4cbf140beaa045850c48d4",
     "url": "https://codeload.github.com/GXDE-OS/gxde-music/tar.gz/6fb93d0e40c9bb4bdf4cbf140beaa045850c48d4",
@@ -153,7 +153,7 @@
   },
   "gxde-reader": {
     "version": "6.6.2",
-    "release": 4,
+    "release": 5,
     "tag": "6.6.2",
     "commit": "3bfc5d1ac7bdcd282d5e77bff2c89f5a0b3531d2",
     "url": "https://codeload.github.com/GXDE-OS/deepin-reader/tar.gz/3bfc5d1ac7bdcd282d5e77bff2c89f5a0b3531d2",
@@ -201,7 +201,7 @@
   },
   "libimagevisualresult6": {
     "version": "6.5.2",
-    "release": 3,
+    "release": 4,
     "tag": "6.5.2",
     "commit": "55231d84fa7221cfc6fb2ee0204c470840537b62",
     "url": "https://codeload.github.com/linuxdeepin/image-editor/tar.gz/55231d84fa7221cfc6fb2ee0204c470840537b62",

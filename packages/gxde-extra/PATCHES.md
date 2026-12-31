@@ -38,6 +38,9 @@
 旧包中的 `.pc` 使日志查看器间接拉入 Qt6 和 glibmm 开发包；此次只调整 RPM 拆包。
 `gxde-font-manager` 2.0.2-2 同样将安装器库的头文件和 `.pc` 移到
 `gxde-font-manager-devel`，Fontconfig 和 FreeType 继续通过共享库依赖提供。
+日志查看器插件 SDK 和图像分析库的头文件、pkg-config 元数据也拆入各自的
+`-devel` RPM，原有运行库和插件仍由各自的运行包提供。
+音乐播放器和阅读器安装的链接器符号链接同样拆入 `-devel`。
 
 其余 Fedora 路径、依赖和构建选项适配在 spec 与 `build.sh` 中实现；
 Picker 首轮 COPR 构建 11177678 缺少 `Qt6GuiPrivateConfig.cmake`，Release 2

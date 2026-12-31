@@ -172,7 +172,8 @@ def prepare_one(name, lock):
             content = tar.extractfile(member_name).read()
             (output / 'SOURCES' / output_name).write_bytes(content)
             checks.append(f'{hashlib.sha256(content).hexdigest()}  {output_name}')
-    sdk_package = name in ('gio-qt6', 'gxde-font-manager')
+    sdk_package = name in ('gio-qt6', 'gxde-font-manager', 'gxde-log-viewer',
+                           'gxde-music', 'gxde-reader', 'libimagevisualresult6')
     splitter = core.PACKAGE if sdk_package else PACKAGE
     shutil.copyfile(PACKAGE / 'build.sh', output / 'SOURCES/build.sh')
     shutil.copyfile(splitter / 'split-files.py', output / 'SOURCES/split-files.py')
@@ -297,8 +298,6 @@ def runtime_requires(name, meta):
 
 
 def provides(name, meta):
-    if name == 'libimagevisualresult6':
-        return 'Provides:       libimagevisualresult6-devel = %{version}-%{release}'
     aliases = {'dde-clipboard': 'deepin-clipboard', 'gxde-calculator': 'deepin-calculator',
                'gxde-calendar': 'dde-calendar', 'gxde-camera': 'deepin-camera',
                'gxde-clone': 'deepin-clone', 'gxde-font-manager': 'gxde-font-installer',
