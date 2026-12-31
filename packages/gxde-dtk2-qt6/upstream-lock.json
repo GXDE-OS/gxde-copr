@@ -1,12 +1,12 @@
 {
-  "version": "6.3.9",
+  "version": "6.3.12",
   "release": 1,
   "components": {
     "dtk2widget-qt6": {
-      "tag": "6.3.9",
-      "commit": "83e62a0d286e5ea1a92205ee3c66f601c6d55ab6",
-      "url": "https://codeload.github.com/GXDE-OS/dtk2widget-qt6/tar.gz/83e62a0d286e5ea1a92205ee3c66f601c6d55ab6",
-      "sha256": "52426f57d4331e5e0b64ce3f36d9fcdece0f288c49965c4c52d987a14319778a"
+      "tag": "6.3.12",
+      "commit": "bdcbcd11e407cbdfc2dee47060e094891d36c403",
+      "url": "https://codeload.github.com/GXDE-OS/dtk2widget-qt6/tar.gz/bdcbcd11e407cbdfc2dee47060e094891d36c403",
+      "sha256": "7160f81cc2c74401e2656aa089921256656334f06bd15180dc66647054a382d2"
     },
     "gxde-qt6-integration": {
       "tag": "6.0.1-arch1",
