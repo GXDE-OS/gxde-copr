@@ -172,7 +172,7 @@ def prepare_one(name, lock):
             content = tar.extractfile(member_name).read()
             (output / 'SOURCES' / output_name).write_bytes(content)
             checks.append(f'{hashlib.sha256(content).hexdigest()}  {output_name}')
-    sdk_package = name == 'gio-qt6'
+    sdk_package = name in ('gio-qt6', 'gxde-font-manager')
     splitter = core.PACKAGE if sdk_package else PACKAGE
     shutil.copyfile(PACKAGE / 'build.sh', output / 'SOURCES/build.sh')
     shutil.copyfile(splitter / 'split-files.py', output / 'SOURCES/split-files.py')
@@ -185,10 +185,10 @@ def prepare_one(name, lock):
     (output / 'SOURCES/upstream-lock.json').write_text(json.dumps(item, indent=2) + '\n')
     spec = (PACKAGE / 'extra.spec.in').read_text()
     devel_package = ('\n%package devel\n'
-                     'Summary:        Development files for gio-qt6\n'
+                     'Summary:        Development files for %{name}\n'
                      'Requires:       %{name}%{?_isa} = %{version}-%{release}\n'
                      '\n%description devel\n'
-                     'Headers, pkg-config metadata and linker files for gio-qt6.\n')
+                     'Headers, pkg-config metadata and linker files for %{name}.\n')
     values = {'@NAME@': name, '@VERSION@': item['version'], '@RELEASE@': str(item['release']),
               '@TAG@': item['tag'], '@COMMIT@': commit, '@REPO@': meta['repo'],
               '@UPSTREAM@': meta['upstream'], '@SUMMARY@': meta['summary'],

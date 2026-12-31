@@ -36,6 +36,8 @@
 `gio-qt6` 0.0.16-2 将头文件、`.pc` 和链接器用的 `.so` 符号链接移到
 `gio-qt6-devel`，实际运行库仍由 `gio-qt6` 提供。
 旧包中的 `.pc` 使日志查看器间接拉入 Qt6 和 glibmm 开发包；此次只调整 RPM 拆包。
+`gxde-font-manager` 2.0.2-2 同样将安装器库的头文件和 `.pc` 移到
+`gxde-font-manager-devel`，Fontconfig 和 FreeType 继续通过共享库依赖提供。
 
 其余 Fedora 路径、依赖和构建选项适配在 spec 与 `build.sh` 中实现；
 Picker 首轮 COPR 构建 11177678 缺少 `Qt6GuiPrivateConfig.cmake`，Release 2

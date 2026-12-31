@@ -97,7 +97,7 @@
   },
   "gxde-font-manager": {
     "version": "2.0.2",
-    "release": 1,
+    "release": 2,
     "tag": "2.0.2",
     "commit": "86e4d40f616dc5e8b8ad8766d381ade28ab7a7f4",
     "url": "https://codeload.github.com/GXDE-OS/gxde-font-manager/tar.gz/86e4d40f616dc5e8b8ad8766d381ade28ab7a7f4",
