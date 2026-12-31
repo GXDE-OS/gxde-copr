@@ -28,6 +28,7 @@ EXTRA_BUILDREQS = {
     'gxde-boot-maker': ['qt6-qtmultimedia-devel qt6-qtscxml-devel',
                         'pkgconfig(xext) xcb-util-devel startup-notification-devel'],
     'gxde-calendar': ['libical-devel'],
+    'gxde-calculator': ['pkgconfig(mpfr) pkgconfig(gmp)'],
     'gxde-camera': ['pkgconfig(libavformat) pkgconfig(libavcodec) pkgconfig(libavutil)',
                     'pkgconfig(libswscale) pkgconfig(libswresample)',
                     'libva-devel systemd-devel',
@@ -89,6 +90,7 @@ EXTRA_BUILDREQS = {
 }
 
 PACKAGE_PATCHES = {
+    ('gxde-calculator', '6.6.2'): ['gxde-calculator-6.6.2-settings-header.patch'],
     ('gxde-music', '4.0.2'): ['gxde-music-4.0.2-add-missing-ui-theme-token.patch'],
 }
 

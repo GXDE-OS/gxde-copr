@@ -1,6 +1,6 @@
 # gxde-extra 源码修改登记
 
-不使用 tag 之后的 Git 提交。当前有一个针对正式 tag 缺失文件的独立补丁：
+不使用 tag 之后的 Git 提交。当前有两项源码补丁：
 
 - `gxde-music` 4.0.2：`gxde-music-4.0.2-add-missing-ui-theme-token.patch`
   补入上游提交 `e88aaac3` 引用、但没有加入仓库的
@@ -9,6 +9,9 @@
   已被调用的尺寸常量和基于当前 Qt palette 的前景、背景、强调色函数，
   不引入 tag 之后的代码。上游正式标签包含等价头文件或移除这些引用后，
   应删除此补丁。
+- `gxde-calculator` 6.6.2：COPR 11624224 中 `src/math/hmath.cpp` 从错误的相对路径
+  引入 `3rdparty/core/settings.h`。`gxde-calculator-6.6.2-settings-header.patch`
+  仅修正这一行，适用于 6.6.2。上游正式标签修复路径后删除。
 
 ## 构建树内修改
 

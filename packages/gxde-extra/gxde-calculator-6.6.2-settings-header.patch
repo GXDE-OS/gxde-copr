@@ -1,0 +1,12 @@
+diff --git a/src/math/hmath.cpp b/src/math/hmath.cpp
+--- a/src/math/hmath.cpp
++++ b/src/math/hmath.cpp
+@@ -7,7 +7,7 @@
+ #include "../ddlog.h"
+
+ #include "rational.h"
+-#include "../3rdparty/core/settings.h"
++#include "../../3rdparty/core/settings.h"
+
+ #include <mpfr.h>
+ #include <gmp.h>
