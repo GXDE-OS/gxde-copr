@@ -5,19 +5,6 @@ libdir=$1 jobs=$2 common=$3
 . "$common"
 
 make -C gxde-icon-theme
-# gxde-wallpapers' blur target hardcodes /usr/lib/deepin-api/image-blur
-# (deepin-api is not packaged on Fedora). Provide an ImageMagick stub in
-# toolbin and rewrite the hardcoded path to use it via PATH.
-cat > "$toolbin/image-blur" <<'EOF'
-#!/bin/sh
-# deepin-api image-blur replacement: image-blur --sigma N INPUT OUTPUT
-sigma=30
-[ "$1" = "--sigma" ] && { sigma=$2; shift 2; }
-magick "$1" -blur "0x${sigma}" "$2"
-EOF
-chmod 755 "$toolbin/image-blur"
-sed -i 's#/usr/lib/deepin-api/image-blur#image-blur#' gxde-wallpapers/Makefile
-make -C gxde-wallpapers
 
 make -C gxde-account-faces install DESTDIR="$stage"
 chmod 775 "$stage/var/lib/AccountsService" "$stage/var/lib/AccountsService/icons"
@@ -25,11 +12,17 @@ install -d "$stage/usr/share/icons"
 cp -a gxde-icon-theme/{gxde,deepin,gxde-dark,gxde-Sea} "$stage/usr/share/icons/"
 make -C deepin-gtk-theme install DESTDIR="$stage"
 cp -a gxde-artwork/etc "$stage/"
-install -d "$stage/usr/share/wallpapers/deepin" "$stage/var/cache"
+install -d "$stage/usr/share/wallpapers/deepin" "$stage/var/cache/image-blur"
 cp -a gxde-wallpapers/deepin "$stage/usr/share/wallpapers/"
 cp -a gxde-wallpapers/deepin-community/. gxde-wallpapers/deepin-solidwallpapers/. \
     "$stage/usr/share/wallpapers/deepin/"
-cp -a gxde-wallpapers/image-blur "$stage/var/cache/"
+# ImageBlur looks up the MD5 of the installed absolute path and keeps the
+# source extension. Include community wallpapers and solid colors, too.
+for wallpaper in "$stage"/usr/share/wallpapers/deepin/*.{jpg,jpeg,png}; do
+    [[ -f "$wallpaper" ]] || continue
+    read -r digest _ < <(printf '%s' "${wallpaper#"$stage"}" | md5sum)
+    magick "$wallpaper" -blur 0x30 "$stage/var/cache/image-blur/$digest.${wallpaper##*.}"
+done
 make -C gxde-default-settings install DESTDIR="$stage"
 # gxde-default-settings-tuning extras (debian/install in AUR)
 install -Dm644 gxde-default-settings/tuning/cups-filters/*.pdf \

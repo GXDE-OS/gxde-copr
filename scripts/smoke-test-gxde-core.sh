@@ -32,6 +32,9 @@ done
 # Theme / artwork
 test -d /usr/share/icons/gxde
 test -d /usr/share/wallpapers/deepin
+wallpaper=/usr/share/wallpapers/deepin/TheSourceofDeepin.jpg
+read -r wallpaper_digest _ < <(printf '%s' "$wallpaper" | md5sum)
+test -s "/var/cache/image-blur/$wallpaper_digest.jpg"
 ls /usr/share/glib-2.0/schemas/*.gschema.xml >/dev/null 2>&1
 ls /usr/share/glib-2.0/schemas/ | grep -q deepin
 

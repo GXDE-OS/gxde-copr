@@ -1,10 +1,10 @@
 {
   "components": {
     "gxde-account-faces": {
-      "tag": "1.0.12.2-arch1",
-      "commit": "f205c68e0a2d734de4a6814c4cacdac673ac0123",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-account-faces/tar.gz/f205c68e0a2d734de4a6814c4cacdac673ac0123",
-      "sha256": "248ce0f95e196e9ecf34c1dc19b5b1514e7727334b4d7b48f8fe58bc29398269"
+      "tag": "1.0.12.3",
+      "commit": "eb0bb753f079c3335e6fd5d21b3949fc6b49b332",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-account-faces/tar.gz/eb0bb753f079c3335e6fd5d21b3949fc6b49b332",
+      "sha256": "2f236cb5a1135ee4c34b23aaa59ac39969fe860127868c0db9e9713da87ec9f7"
     },
     "gxde-icon-theme": {
       "tag": "2026.03.20-arch1",
@@ -37,10 +37,10 @@
       "sha256": "a82ee3eba47ac54764e9ccd7ae739102cb5881793b7143774cf230f461e3a105"
     },
     "gxde-default-settings": {
-      "tag": "2026.06.25-arch1",
-      "commit": "058878306b6fef5a4eae88d7f73951478efae44c",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-default-settings/tar.gz/058878306b6fef5a4eae88d7f73951478efae44c",
-      "sha256": "e5ff51f48bf7d4c6969a1b9888ca20d0c5b389966cf3a12bccd4fe60c74e2221"
+      "tag": "2026.12.28-1",
+      "commit": "ceb05a41140a7ffffbd4d363fee9f18fbb581c49",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-default-settings/tar.gz/ceb05a41140a7ffffbd4d363fee9f18fbb581c49",
+      "sha256": "ec9a71a736a318e5b7f3bdf96b56341d5e927dc2b80968d9acba4d5ce5f05f36"
     },
     "gxde-network-utils-qt6": {
       "tag": "6.0.1-arch1",
@@ -279,15 +279,15 @@
   "groups": {
     "gxde-artwork": {
       "version": "2024.08.25.1",
-      "release": 1,
+      "release": 3,
       "commits": {
-        "gxde-account-faces": "f205c68e0a2d734de4a6814c4cacdac673ac0123",
+        "gxde-account-faces": "eb0bb753f079c3335e6fd5d21b3949fc6b49b332",
         "gxde-icon-theme": "9c8dac9ce2e5cdac7e89a49441a98771c9e3f9c3",
         "deepin-gtk-theme": "b7eef58353d90495442022615cdcec98195d48f9",
         "gxde-artwork": "f09cf55b404f843be3242f39217ea56e53754603",
         "gxde-wallpapers": "1aa8ed361e8a394c655bb2c01314c5c72034cb33",
         "gxde-sound-theme": "dbe255ded27ad381d361b6613cffcfe578bbcf31",
-        "gxde-default-settings": "058878306b6fef5a4eae88d7f73951478efae44c"
+        "gxde-default-settings": "ceb05a41140a7ffffbd4d363fee9f18fbb581c49"
       }
     },
     "gxde-libs": {
