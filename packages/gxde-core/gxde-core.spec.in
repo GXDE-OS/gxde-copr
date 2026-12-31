@@ -9,7 +9,8 @@ URL:            https://github.com/GXDE-OS
 BuildArch:      noarch
 
 Requires:       gxde-artwork gxde-libs gxde-daemon gxde-polkit-agent
-Requires:       gxde-dock gxde-top-panel gxde-control-center gxde-launcher
+Requires:       gxde-dock-neo >= @DOCK_VERSION@
+Requires:       gxde-top-panel gxde-control-center gxde-launcher
 Requires:       gxde-session-ui gxde-file-manager gxde-terminal gxde-search
 Requires:       gxde-lock
 Requires:       gxde-screensaver gxde-compressor gxde-installer

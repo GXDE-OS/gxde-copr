@@ -24,6 +24,7 @@ WAVES=(
     'gxde-dock gxde-control-center'
     'gxde-top-panel gxde-file-manager'
     'gxde-search gxde-wallpaper-chooser'
+    'gxde-dock-neo'
     'gxde-core'
 )
 for wave in "${WAVES[@]}"; do

@@ -2,6 +2,14 @@
 
 当前新增源码补丁：**0 项**。
 
+## Dock Neo
+
+- `gxde-core` 改为安装 `gxde-dock-neo`，锁定 `1.0.5-gxde3`。RPM 保留上游的
+  `gxde-dock` 命令与 `com.deepin.dde.Dock` 服务名，补上 D-Bus 激活文件。
+  Neo 依赖 GXTK7 提供 QML 的 `QtQuick.Controls.Gxde` 模块。
+- 旧 `gxde-dock-devel` 仅包含旧插件接口的头文件和开发元数据，升级后可以独立安装。
+  文件管理器和系统监视器等保留现有构建接口。Neo 不加载旧 Dock 的插件。
+
 ## 未版本化运行库误入 devel 的拆分修正（2026-12-01）
 
 - `gxde-app-management` 所带 `libdeepin-qdbus-service.so` 是无版本号的真实 ELF

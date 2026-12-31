@@ -103,12 +103,13 @@ jobs:
             'gxde-dock gxde-control-center'
             'gxde-top-panel gxde-file-manager'
             'gxde-search gxde-wallpaper-chooser'
+            'gxde-dock-neo'
             'gxde-core'
           )
           for wave in "${waves[@]}"; do
             ids=()
             for g in $wave; do
-              mapfile -t srpms < <(find result -name "$g-*.src.rpm")
+              mapfile -t srpms < <(find "result/$g-rpmbuild/SRPMS" -name '*.src.rpm')
               test "${#srpms[@]}" -eq 1
               # COPR attributes builds to packages by the SRPM Name: tag.
               out=$($copr build --nowait "${chroots[@]}" \

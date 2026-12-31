@@ -241,7 +241,25 @@ GROUPS = {
             'qt6-qtmultimedia-devel gxde-libs-devel',
         ],
         'devel': True, 'tools': (), 'debug_package': True,
+        'devel_requires': [],
         'requires': [], 'provides': [], 'conflicts': [], 'scriptlets': '',
+    },
+    'gxde-dock-neo': {
+        'modules': ('gxde-dock-neo',),
+        'version_from': 'gxde-dock-neo',
+        'summary': 'GXDE dock rewritten in Qt 6 and QML',
+        'description': 'The Qt 6 and QML dock for the GXDE Wayland session.',
+        'br': BASE + QT6 + X11 + [
+            'kf6-kservice-devel layer-shell-qt-devel libdbusmenu-lxqt-devel',
+            'qt6-qtdeclarative-private-devel wayland-protocols-devel',
+            'pkgconfig(xcb-composite) pkgconfig(xcb-shape) pkgconfig(libpulse)',
+            'pkgconfig(gio-2.0) pkgconfig(gio-unix-2.0)',
+        ],
+        'license': 'GPL-3.0-or-later AND Apache-2.0 AND MIT AND BSD-3-Clause',
+        'devel': False, 'tools': (), 'debug_package': True,
+        'requires': ['gxde-daemon qt6-qtdeclarative qt6-qtwayland', 'gxde-gxtk7 >= 0.1.4.7'],
+        'provides': ['gxde-dock = 6.0.54'], 'conflicts': [],
+        'obsoletes': ['gxde-dock < 6.0.55'], 'scriptlets': '',
     },
     'gxde-top-panel': {
         'modules': ('gxde-top-panel', 'gxde-top-panel-plugins'),
@@ -606,10 +624,11 @@ def prepare_group(name, lock, destination):
     if group['devel']:
         # %{version}-%{release} macros (not the raw lock values) so the
         # dependency carries %{?dist} and matches the main package exactly.
+        devel_requires = group.get('devel_requires', [f'{name}%{{?_isa}} = %{{version}}-%{{release}}'])
         devel_package = (
             '\n%package devel\n'
             f'Summary:        Development files for {name}\n'
-            f'Requires:       {name}%{{?_isa}} = %{{version}}-%{{release}}\n'
+            + ''.join(f'Requires:       {item}\n' for item in devel_requires) +
             '\n%description devel\n'
             f'Headers, pkg-config and CMake files for {name}.\n')
         devel_files = '\n%files devel -f devel.files'
@@ -626,12 +645,14 @@ def prepare_group(name, lock, destination):
         '@VERSION@': glock['version'],
         '@RELEASE@': str(glock['release']),
         '@SUMMARY@': group['summary'],
+        '@LICENSE@': group.get('license', 'GPL-3.0-or-later AND LGPL-3.0-or-later'),
         '@SOURCES@': '\n'.join(sources_list),
         '@TOOL_SOURCES@': '\n'.join(tool_sources),
         '@BUILDREQS@': _lines('BuildRequires:  ', group['br']),
         '@REQUIRES@': _lines('Requires:       ', group['requires']),
         '@PROVIDES@': _lines('Provides:       ', group['provides']),
         '@CONFLICTS@': _lines('Conflicts:      ', group['conflicts']),
+        '@OBSOLETES@': _lines('Obsoletes:      ', group.get('obsoletes', [])),
         '@DESCRIPTION@': group['description'],
         '@DEVEL_PACKAGE@': devel_package,
         '@SETUP@': ' '.join(setup_flags),
@@ -654,10 +675,12 @@ def prepare_group(name, lock, destination):
 def prepare_meta(lock, destination):
     shutil = _mk_tree(destination)
     glock = lock['groups'][META_NAME]
+    dock = lock['groups']['gxde-dock-neo']
     template = (PACKAGE / f'{META_NAME}.spec.in').read_text()
     spec_text = _fill(template, {
         '@VERSION@': glock['version'],
         '@RELEASE@': str(glock['release']),
+        '@DOCK_VERSION@': f"{dock['version']}-{dock['release']}",
     })
     (destination / f'SPECS/{META_NAME}.spec').write_text(spec_text)
 

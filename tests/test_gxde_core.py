@@ -64,8 +64,8 @@ class Tags(unittest.TestCase):
         # AUR _mods has 43 entries plus gxde-network-utils-qt6, wallpaper
         # chooser and the separately released lock screen; gxde-shell-tools
         # (packaging only) is dropped.
-        self.assertEqual(len(core.MODULES), 45)
-        self.assertEqual(len(set(core.MODULES)), 45)
+        self.assertEqual(len(core.MODULES), 46)
+        self.assertEqual(len(set(core.MODULES)), 46)
         self.assertNotIn('gxde-bernese', core.MODULES)
         self.assertIn('gxde-wallpaper-chooser', core.MODULES)
         self.assertIn('gxde-lock', core.MODULES)
@@ -98,7 +98,7 @@ class Groups(unittest.TestCase):
         seen = [m for g in core.GROUPS.values() for m in g['modules']]
         self.assertEqual(len(seen), len(set(seen)), 'module in two groups')
         self.assertEqual(set(seen), set(core.MODULES))
-        self.assertEqual(len(core.GROUPS), 18)
+        self.assertEqual(len(core.GROUPS), 19)
 
     def test_version_from_in_group_and_script_exists(self):
         for name, group in core.GROUPS.items():
@@ -107,8 +107,8 @@ class Groups(unittest.TestCase):
 
     def test_lock_has_group_metadata(self):
         lock = json.loads((core.PACKAGE / 'upstream-lock.json').read_text())
-        self.assertEqual(len(lock['components']), 45)
-        self.assertEqual(len(lock['groups']), 19)  # 18 groups + metapackage
+        self.assertEqual(len(lock['components']), 46)
+        self.assertEqual(len(lock['groups']), 20)  # 19 groups + metapackage
         for name, group in core.GROUPS.items():
             entry = lock['groups'][name]
             self.assertEqual(sorted(entry['commits']), sorted(group['modules']), name)
@@ -229,6 +229,7 @@ class Prepare(unittest.TestCase):
             for dep in ('gxde-dtk5-devel', 'gxde-dtk6-devel', 'gxde-dtk2-qt6-devel',
                         'gxde-infra-devel', 'gxde-libs-devel', 'layer-shell-qt-devel'):
                 self.assertIn(dep, dock, f'{dep} missing from gxde-dock BuildRequires')
+            self.assertNotIn('Requires:       gxde-dock%{?_isa}', dock)
         with tempfile.TemporaryDirectory() as tmp:
             _, search = self._prepare('gxde-search', tmp)
             for dep in ('lucene++-devel', 'gxde-app-management-devel',
@@ -238,6 +239,15 @@ class Prepare(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp:
                 _, generated = self._prepare(group, tmp)
             self.assertIn('gxde-bernese-devel', generated, group)
+
+    def test_neo_is_the_core_dock_and_does_not_claim_the_classic_sdk(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            _, spec = self._prepare('gxde-dock-neo', tmp)
+            self.assertIn('Obsoletes:      gxde-dock < 6.0.55', spec)
+            self.assertIn('Requires:       gxde-gxtk7 >= 0.1.4.7', spec)
+            self.assertNotIn('%package devel', spec)
+        meta = (core.PACKAGE / 'gxde-core.spec.in').read_text()
+        self.assertIn('Requires:       gxde-dock-neo ', meta)
 
     def test_wallpaper_chooser_is_a_separate_core_package(self):
         with tempfile.TemporaryDirectory() as tmp:

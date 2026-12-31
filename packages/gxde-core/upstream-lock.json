@@ -274,6 +274,12 @@
       "commit": "726202016553e2e1681404eba4c4266ec0598802",
       "url": "https://codeload.github.com/GXDE-OS/gxde-requ/tar.gz/726202016553e2e1681404eba4c4266ec0598802",
       "sha256": "7c7efa29c32a02c820623f07511e4e99eeea30f02d2051bc3d1ffcc27e180779"
+    },
+    "gxde-dock-neo": {
+      "tag": "1.0.5-gxde3",
+      "commit": "b25a4d2af82502c165f67d764e9483090fa81d92",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-dock-neo/tar.gz/b25a4d2af82502c165f67d764e9483090fa81d92",
+      "sha256": "b8c040317c907460a4a9aa527878e4de01dc758427828ac465d72280720c116f"
     }
   },
   "groups": {
@@ -322,7 +328,7 @@
     },
     "gxde-dock": {
       "version": "6.0.54",
-      "release": 1,
+      "release": 2,
       "commits": {
         "gxde-dock": "fddcbca48505d126e54f84128a557adde20ffd9f"
       }
@@ -432,8 +438,15 @@
     },
     "gxde-core": {
       "version": "6.1.35",
-      "release": 1,
+      "release": 2,
       "commits": {}
+    },
+    "gxde-dock-neo": {
+      "version": "1.0.5.gxde3",
+      "release": 2,
+      "commits": {
+        "gxde-dock-neo": "b25a4d2af82502c165f67d764e9483090fa81d92"
+      }
     }
   }
 }
