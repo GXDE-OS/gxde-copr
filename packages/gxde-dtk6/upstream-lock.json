@@ -1,6 +1,6 @@
 {
   "version": "6.0.48.gxde1",
-  "release": 6,
+  "release": 8,
   "components": {
     "dtk6log": {
       "tag": "0.0.6-1",
@@ -21,10 +21,10 @@
       "sha256": "3872ae10000b1ca55034d3ee88593f9228ff278ee5fb408519459ecd957d0252"
     },
     "dtk6widget": {
-      "tag": "6.0.48-gxde4",
-      "commit": "f5cdaf4f38a5eb4cea0d43e422c443bbef2a1c12",
-      "url": "https://codeload.github.com/GXDE-OS/dtk6widget/tar.gz/f5cdaf4f38a5eb4cea0d43e422c443bbef2a1c12",
-      "sha256": "cb89632b350a2c58443b3060dab479ee41efed1af6337361a6d29f8fafc9b841"
+      "tag": "6.0.48-gxde6",
+      "commit": "a4f6d48786023ff411caad7e0d0b12e3752b818d",
+      "url": "https://codeload.github.com/GXDE-OS/dtk6widget/tar.gz/a4f6d48786023ff411caad7e0d0b12e3752b818d",
+      "sha256": "4d46ba92bcf3ea8f4fe0b3dd1dd1a1c06cfeb2994d657853225bebde04212674"
     },
     "dtk6declarative": {
       "tag": "6.0.48-gxde1",

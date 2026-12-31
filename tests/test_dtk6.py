@@ -27,7 +27,8 @@ class DTK6(unittest.TestCase):
             sources.prepare(lock, Path(tmp))
             spec = (Path(tmp) / 'SPECS/gxde-dtk6.spec').read_text()
             self.assertNotIn('@VERSION@', spec)
-            self.assertNotIn('Patch0:', spec)
+            self.assertIn('Patch0:         0001-dtk6declarative-qt612-dpr.patch', spec)
+            self.assertIn('%patch -P 0 -p1', spec)
             self.assertIn('Name:           gxde-dtk6', spec)
 
     def test_dtk6gui_builds_with_treeland(self):

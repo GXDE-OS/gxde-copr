@@ -11,6 +11,9 @@ Source10:       build.sh
 Source11:       split-files.py
 Source12:       sources.sha256
 Source13:       upstream-lock.json
+%if "%{commit4}" == "af444c3e16964764a39087adb6e6a6777263d59e"
+Patch0:         0001-dtk6declarative-qt612-dpr.patch
+%endif
 ExclusiveArch:  x86_64 aarch64
 BuildRequires:  gcc-c++ cmake ninja-build make python3
 BuildRequires:  gxde-dtk5-devel >= 6.7.43-4
@@ -62,6 +65,9 @@ mv dtk6declarative-%{commit4} dtk6declarative
 mv dde-qt6platform-plugins-%{commit5} dde-qt6platform-plugins
 mv qt6integration-%{commit6} qt6integration
 mv treeland-protocols-%{commit7} treeland-protocols
+%if "%{commit4}" == "af444c3e16964764a39087adb6e6a6777263d59e"
+%patch -P 0 -p1
+%endif
 cp %{SOURCE13} upstream-lock.json
 mkdir licenses
 for module in dtk6core dtk6gui dtk6widget dtk6declarative dde-qt6platform-plugins qt6integration; do

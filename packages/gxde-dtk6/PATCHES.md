@@ -1,6 +1,13 @@
 # DTK6 源码补丁登记
 
-当前补丁：**无**。不使用 sed 或其他隐式源码修改。
+当前补丁：**1 项**。
+
+## 0001-dtk6declarative-qt612-dpr.patch
+
+- 组件：`dtk6declarative 6.0.48-gxde1`（`af444c3e1696`）。
+- Qt 6.12.1 的 Qt Quick 私有虚函数 `updateDevicePixelRatio` 增加了 `scalable` 参数，导致 COPR 11624015 无法编译。
+- 回补上游 [c2304bd2b001](https://github.com/GXDE-OS/dtk6declarative/commit/c2304bd2b0010c384418e31302a36f3ad83cbd9f)，仅调整 RPM 补丁路径。新版签名转发给既有的缩放实现。
+- spec 仅对当前锁定提交应用回补。包含该提交的正式 tag 通过 Fedora 45 验证后删除补丁及条件。
 
 ## Treeland 0.7.0 构建期依赖
 

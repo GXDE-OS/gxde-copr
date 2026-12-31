@@ -1,0 +1,59 @@
+From c2304bd2b0010c384418e31302a36f3ad83cbd9f Mon Sep 17 00:00:00 2001
+From: CharOfString <root@charofstring.cc>
+Date: Wed, 25 Nov 2026 05:49:46 -0600
+Subject: [PATCH] fix: Build with Qt 6.12.1
+
+Qt 6.12.1 changed the private virtual
+QQuickImageBasePrivate::updateDevicePixelRatio(qreal) to
+updateDevicePixelRatio(qreal, bool scalable), so the override in
+DQuickIconImagePrivate no longer overrides anything and fails to compile.
+
+Override the new signature on Qt >= 6.12.1 and forward to the existing
+implementation. The icon image always applies the target device pixel
+ratio regardless of the image format, so `scalable` is ignored, which
+keeps the previous behavior.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Signed-off-by: CharOfString <root@charofstring.cc>
+---
+ src/private/dquickiconimage.cpp   | 9 +++++++++
+ src/private/dquickiconimage_p_p.h | 6 ++++++
+ 2 files changed, 15 insertions(+)
+
+diff --git a/dtk6declarative/src/private/dquickiconimage.cpp b/dtk6declarative/src/private/dquickiconimage.cpp
+index 650999a3..5662ef47 100644
+--- a/dtk6declarative/src/private/dquickiconimage.cpp
++++ b/dtk6declarative/src/private/dquickiconimage.cpp
+@@ -14,6 +14,15 @@
+ DGUI_USE_NAMESPACE
+ DQUICK_BEGIN_NAMESPACE
+
++#if QT_VERSION >= QT_VERSION_CHECK(6, 12, 1)
++bool DQuickIconImagePrivate::updateDevicePixelRatio(qreal targetDevicePixelRatio, bool scalable)
++{
++    // 图标总是按目标缩放比例生成，与图片格式是否可缩放无关
++    Q_UNUSED(scalable);
++    return updateDevicePixelRatio(targetDevicePixelRatio);
++}
++#endif
++
+ bool DQuickIconImagePrivate::updateDevicePixelRatio(qreal targetDevicePixelRatio)
+ {
+ #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+diff --git a/dtk6declarative/src/private/dquickiconimage_p_p.h b/dtk6declarative/src/private/dquickiconimage_p_p.h
+index 847775af..4292d52c 100644
+--- a/dtk6declarative/src/private/dquickiconimage_p_p.h
++++ b/dtk6declarative/src/private/dquickiconimage_p_p.h
+@@ -28,7 +28,13 @@ class DQuickIconImagePrivate : public QQuickImagePrivate
+     DQuickIconImage::Mode getIconMode() const;
+
+     qreal calculateDevicePixelRatio() const;
++#if QT_VERSION >= QT_VERSION_CHECK(6, 12, 1)
++    // Qt 6.12.1 起基类虚函数增加了 scalable 参数
++    bool updateDevicePixelRatio(qreal targetDevicePixelRatio, bool scalable) override;
++    bool updateDevicePixelRatio(qreal targetDevicePixelRatio);
++#else
+     bool updateDevicePixelRatio(qreal targetDevicePixelRatio) override;
++#endif
+
+     void updateBase64Image();
