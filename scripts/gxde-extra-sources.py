@@ -23,6 +23,7 @@ QT6_WIDGET = {'gxde-boot-maker', 'gxde-calendar', 'gxde-dict',
 
 EXTRA_BUILDREQS = {
     'dde-clipboard': ['qt6-qtbase-private-devel gio-qt6-devel',
+                      'gxde-bernese-devel layer-shell-qt-devel',
                       'extra-cmake-modules kf6-kwayland-devel',
                       'cups-devel systemd-devel vulkan-headers wayland-devel'],
     'gxde-boot-maker': ['qt6-qtmultimedia-devel qt6-qtscxml-devel',
@@ -68,7 +69,8 @@ EXTRA_BUILDREQS = {
                     'openssl-devel pkgconfig(zlib) libzip-devel minizip-devel',
                     'libsecret-devel poppler-cpp-devel gtest-devel'],
     'gxde-screen-recorder': ['qt6-qtmultimedia-devel qt6-qtbase-private-devel',
-                             'qt6-qtwayland-devel opencv-devel pkgconfig(gstreamer-app-1.0)',
+                             'qt6-qtwayland-devel pkgconfig(wayland-client)',
+                             'opencv-devel pkgconfig(gstreamer-app-1.0)',
                              'pkgconfig(libavformat) pkgconfig(libavcodec)',
                              'pkgconfig(libavutil) pkgconfig(libswscale)',
                              'pkgconfig(libswresample) pkgconfig(libdrm)',
@@ -92,6 +94,7 @@ EXTRA_BUILDREQS = {
 PACKAGE_PATCHES = {
     ('gxde-calculator', '6.6.2'): ['gxde-calculator-6.6.2-settings-header.patch'],
     ('gxde-music', '4.0.2'): ['gxde-music-4.0.2-add-missing-ui-theme-token.patch'],
+    ('gxde-screen-recorder', '7.0.3-gxde4'): ['gxde-screen-recorder-7.0.3-gxde4-painter-path.patch'],
 }
 
 
@@ -248,7 +251,7 @@ def build_requires(name, meta):
             reqs.append('gxde-dtk2-qt6-devel')
     if name in ('dde-clipboard', 'gxde-calendar', 'gxde-roller'):
         reqs.append('gxde-infra-devel')
-    if name in ('dde-clipboard', 'gxde-reader', 'gxde-screen-recorder'):
+    if name == 'gxde-reader':
         reqs.append('gxde-core')
     if name in ('gxde-font-manager', 'gxde-reader'):
         reqs.append('gxde-file-manager-devel')

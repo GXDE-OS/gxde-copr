@@ -1,7 +1,7 @@
 {
   "dde-clipboard": {
-    "repo": "GXDE-OS/dde-clipboard",
-    "upstream": "dde-clipboard",
+    "repo": "GXDE-OS/gxde-clipboard",
+    "upstream": "gxde-clipboard",
     "aur": "dde-clipboard-git",
     "summary": "dde-clipboard",
     "build": "cmake",

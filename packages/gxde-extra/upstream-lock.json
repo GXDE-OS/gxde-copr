@@ -1,11 +1,11 @@
 {
   "dde-clipboard": {
-    "version": "6.6.2",
-    "release": 4,
-    "tag": "6.6.2",
-    "commit": "76a0e730ccb72d9e0a5dba5ee259d15befccd481",
-    "url": "https://codeload.github.com/GXDE-OS/dde-clipboard/tar.gz/76a0e730ccb72d9e0a5dba5ee259d15befccd481",
-    "sha256": "ca42d399b67c5201c869e1198ff7feae94f29ea2455c2276b2b02e473962d4ad"
+    "version": "7.0.1",
+    "release": 3,
+    "tag": "7.0.1",
+    "commit": "61c6dfdc65fd7ae7d97c3efc1747190cab4f2de8",
+    "url": "https://codeload.github.com/GXDE-OS/gxde-clipboard/tar.gz/61c6dfdc65fd7ae7d97c3efc1747190cab4f2de8",
+    "sha256": "7a45d10b349178bb214036837b4cb82ee67c8e585921f3d0f42ae8cbdaedd6bf"
   },
   "gio-qt6": {
     "version": "0.0.16",
@@ -160,20 +160,20 @@
     "sha256": "48de5b53122b441e1617cf5e66cf8c67013bd29fd403f075a30e210f51d6eb21"
   },
   "gxde-roller": {
-    "version": "6.5.33",
+    "version": "6.5.34",
     "release": 1,
-    "tag": "6.5.33",
-    "commit": "e4da4caa221b8372b9824cf39a9193653e6ad16e",
-    "url": "https://codeload.github.com/GXDE-OS/deepin-compressor/tar.gz/e4da4caa221b8372b9824cf39a9193653e6ad16e",
-    "sha256": "23175e55c04cbaac0280075942cb162253f1ca6c12998b6aa8cd775ee1f33664"
+    "tag": "6.5.34",
+    "commit": "c6d3ec6434061a95a05dd1c7ccb072291dd6a4d1",
+    "url": "https://codeload.github.com/GXDE-OS/deepin-compressor/tar.gz/c6d3ec6434061a95a05dd1c7ccb072291dd6a4d1",
+    "sha256": "fb371025e2041266bf80e9dbf4cf99b93663ebf4050f6b44f9630cc55c294ea3"
   },
   "gxde-screen-recorder": {
-    "version": "7.0.3.gxde3",
-    "release": 1,
-    "tag": "7.0.3-gxde3",
-    "commit": "b8f87b620dd9e1447b081d59f9fe2dcaf48a7a1b",
-    "url": "https://codeload.github.com/GXDE-OS/deepin-screen-recorder/tar.gz/b8f87b620dd9e1447b081d59f9fe2dcaf48a7a1b",
-    "sha256": "790dff8b746d38e4a9bd673d67556e1283a8f18f365d2f41774e896b0abcb5be"
+    "version": "7.0.3.gxde4",
+    "release": 3,
+    "tag": "7.0.3-gxde4",
+    "commit": "87ea688c26a0b06c6476924f94071d2180371ff8",
+    "url": "https://codeload.github.com/GXDE-OS/deepin-screen-recorder/tar.gz/87ea688c26a0b06c6476924f94071d2180371ff8",
+    "sha256": "5f037885dcf9e0f6443a0aed7d44091d544f693b3ba9ac57290488b91f949160"
   },
   "gxde-system-assistant": {
     "version": "1.0.2",
@@ -184,12 +184,12 @@
     "sha256": "0cee8758d9e724941707468f3dd58d43daaf65c98f00acfd6bbdc0cee87a1ec2"
   },
   "gxde-system-monitor": {
-    "version": "6.5.49.2",
+    "version": "6.5.53",
     "release": 1,
-    "tag": "6.5.49-2",
-    "commit": "326358f4a725278dac806c060001e5d51eb36791",
-    "url": "https://codeload.github.com/GXDE-OS/deepin-system-monitor/tar.gz/326358f4a725278dac806c060001e5d51eb36791",
-    "sha256": "8b2f261d5987d07d03e98e02e61613eee6ad8ffa245929ecda777edb1ab93447"
+    "tag": "6.5.53",
+    "commit": "1744878ca5e1ab761d077465d2852357335a44c4",
+    "url": "https://codeload.github.com/GXDE-OS/deepin-system-monitor/tar.gz/1744878ca5e1ab761d077465d2852357335a44c4",
+    "sha256": "68f354e120b336938e4a3351faf779ed76fbcccf49b8271222bf44c5e7f2c341"
   },
   "gxde-voice-recorder": {
     "version": "2.0.3",

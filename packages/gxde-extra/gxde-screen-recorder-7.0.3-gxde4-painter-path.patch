@@ -1,0 +1,11 @@
+diff --git a/src/main_window.cpp b/src/main_window.cpp
+--- a/src/main_window.cpp
++++ b/src/main_window.cpp
+@@ -53,6 +53,7 @@
+ #include <QResizeEvent>
+ #include <QObject>
+ #include <QPainter>
++#include <QPainterPath>
+ #include <QDebug>
+ #include <QProcess>
+ #include <QMouseEvent>

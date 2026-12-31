@@ -37,11 +37,6 @@ if [[ $name == gxde-ocr ]]; then
     # Bundled OpenCV and ncnn use Fedora's lib64 GNUInstallDirs default.
     sed -i 's#build/install/lib/#build/install/lib64/#g' upstream/src/CMakeLists.txt
 fi
-if [[ $name == dde-clipboard ]]; then
-    # The CMake generator calls a Qt tool at a path Fedora does not provide.
-    sed -i 's#/usr/lib/qt6/bin/qdbusxml2cpp#/usr/bin/qdbusxml2cpp-qt6#g' \
-        upstream/CMakeLists.txt
-fi
 
 case "$name" in
     gxde-downloader-neo)

@@ -1,6 +1,6 @@
 # gxde-extra 源码修改登记
 
-不使用 tag 之后的 Git 提交。当前有两项源码补丁：
+不使用 tag 之后的 Git 提交。当前有三项源码补丁：
 
 - `gxde-music` 4.0.2：`gxde-music-4.0.2-add-missing-ui-theme-token.patch`
   补入上游提交 `e88aaac3` 引用、但没有加入仓库的
@@ -12,6 +12,10 @@
 - `gxde-calculator` 6.6.2：COPR 11624224 中 `src/math/hmath.cpp` 从错误的相对路径
   引入 `3rdparty/core/settings.h`。`gxde-calculator-6.6.2-settings-header.patch`
   仅修正这一行，适用于 6.6.2。上游正式标签修复路径后删除。
+- `gxde-screen-recorder` 7.0.3-gxde4：COPR 11624283 在 Qt 6.12 中编译
+  `src/main_window.cpp` 时缺少 `QPainterPath` 的完整定义。
+  `gxde-screen-recorder-7.0.3-gxde4-painter-path.patch` 只补一条头文件引用。
+  上游正式标签加入该头文件后删除。
 
 ## 构建树内修改
 
@@ -52,7 +56,8 @@ Clone 首轮 11177684 缺 Qt5 私有头 `private/qiodevice_p.h`，且翻译阶�
 - `dde-clipboard` 6.6.2：在构建树的根 `CMakeLists.txt` 将
   `/usr/lib/qt6/bin/qdbusxml2cpp` 改为 `/usr/bin/qdbusxml2cpp-qt6`。
   Fedora 45 的 `qt6-qtbase-devel` 提供后者；COPR 11177954 因前者
-  不存在，未生成 `clipboard_adaptor.h`。上游使用 Qt CMake 工具变量后可移除。
+  不存在，未生成 `clipboard_adaptor.h`。7.0.1 已改用 Qt CMake 的
+  `qt6_add_dbus_adaptor`，因此移除该替换。
 - `gxde-log-viewer` 6.5.42：在构建树的
   `3rdparty/DocxFactory/include/DocxFactory/zip/FileInfo.h`、
   `3rdparty/DocxFactory/src/opc/OpcImageFile.cpp`、
