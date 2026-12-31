@@ -2,7 +2,7 @@
 # Bump Release when the application set in manifest.json changes.
 Name:           gxde-extra
 Version:        1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        GXDE optional applications metapackage
 License:        MIT
 BuildArch:      noarch
@@ -25,5 +25,8 @@ install -D -m 0644 %{SOURCE0} %{buildroot}%{_docdir}/%{name}/README
 %doc %{_docdir}/%{name}/README
 
 %changelog
+* Thu Dec 31 2026 CharOfString <root@charofstring.cc> - 1-2
+- Rebuild the optional applications metapackage for Fedora 45
+
 * Tue Oct 20 2026 CharOfString <root@charofstring.cc> - 1-1
 - Add metapackage for the 25 GXDE optional AUR applications
