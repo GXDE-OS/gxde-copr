@@ -1,6 +1,6 @@
 {
   "version": "3.1.0.gxde5",
-  "release": 3,
+  "release": 4,
   "components": {
     "flakewm": {
       "tag": "3.1.0-gxde5",

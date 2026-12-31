@@ -45,6 +45,13 @@ FlakeWM is the GXDE Wayland compositor, a wlroots-based compositor
 maintained by the GXDE OS project. It provides the Wayland session
 for the GXDE desktop environment.
 
+%package devel
+Summary:        Development files for the FlakeWM client library
+Requires:       %{name}%{?_isa} = %{version}-%{release}
+
+%description devel
+Headers and pkg-config metadata for building FlakeWM clients.
+
 %prep
 (cd %{_sourcedir} && sha256sum -c %{SOURCE101})
 %setup -q -c -T -a 0
@@ -60,7 +67,7 @@ bash %{SOURCE100} "%{_libdir}" "%{_smp_build_ncpus}"
 %install
 cp -a stage/. %{buildroot}/
 find %{buildroot} -type f -name '*.la' -delete
-python3 %{SOURCE103} %{buildroot}
+python3 %{SOURCE103} %{buildroot} %{_libdir}
 
 %check
 test -x %{buildroot}%{_bindir}/flakewm
@@ -70,6 +77,8 @@ test -x %{buildroot}%{_bindir}/flakectl
 %files -f runtime.files
 %license flakewm/LICENSES/ flakewm/NOTICE
 %doc upstream-lock.json
+
+%files devel -f devel.files
 
 %changelog
 * Mon Oct 19 2026 CharOfString <root@charofstring.cc> - @VERSION@-@RELEASE@
