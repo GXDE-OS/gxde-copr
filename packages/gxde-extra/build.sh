@@ -42,20 +42,6 @@ if [[ $name == dde-clipboard ]]; then
     sed -i 's#/usr/lib/qt6/bin/qdbusxml2cpp#/usr/bin/qdbusxml2cpp-qt6#g' \
         upstream/CMakeLists.txt
 fi
-if [[ $name == gxde-log-viewer ]]; then
-    # DocxFactory and libxlsxwriter bundle minizip; mixing Fedora's headers
-    # with those bundles causes conflicting typedefs and declarations.
-    for source in \
-        upstream/3rdparty/DocxFactory/include/DocxFactory/zip/FileInfo.h \
-        upstream/3rdparty/DocxFactory/src/opc/OpcImageFile.cpp \
-        upstream/3rdparty/DocxFactory/src/zip/UnzipFile.cpp \
-        upstream/3rdparty/libxlsxwriter/include/xlsxwriter/packager.h; do
-        sed -i -e 's#"minizip/zip.h"#"zip.h"#g' \
-               -e 's#"minizip/unzip.h"#"unzip.h"#g' \
-               -e 's#<minizip/zip.h>#"zip.h"#g' \
-               -e 's#<minizip/unzip.h>#"unzip.h"#g' "$source"
-    done
-fi
 
 case "$name" in
     gxde-downloader-neo)

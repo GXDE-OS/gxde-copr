@@ -57,7 +57,8 @@ Clone 首轮 11177684 缺 Qt5 私有头 `private/qiodevice_p.h`，且翻译阶�
   `3rdparty/libxlsxwriter/include/xlsxwriter/packager.h` 中，
   将 `minizip/zip.h`、`minizip/unzip.h` 引用改为项目自带头文件。
   COPR 11177972 混用系统与捆绑 minizip 头文件导致类型重定义。
-  上游统一一套 minizip 或移除捆绑副本后可移除。
+  上游在 6.5.45 改用自身的 ZipWriter、XlsxWriter 和 DocxWriter，
+  已移除捆绑副本及对应的 RPM 构建阶段源码改写。
 
 `gxde-reader` 6.6.2 的捆绑 PDFium 有多个头文件缺少 `<cstdint>`；
 最初只修改 `annotation_flags.h`，COPR 11177947 暴露其他同类位置后已
