@@ -141,10 +141,10 @@
       "sha256": "b462cc62f0c165fbac3ebbd6034a7798ba9a9895fc5526a48c9c1628cfa2c2b1"
     },
     "gxde-wallpaper-chooser": {
-      "tag": "0.2.15",
-      "commit": "eb95ccd2d9478f0536f567f23018c1cc83aba96f",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-wallpaper-chooser/tar.gz/eb95ccd2d9478f0536f567f23018c1cc83aba96f",
-      "sha256": "b129942930b5c6bf8fc5e875fface3821ff0b6cbffa6e9a5ab59867b66ac7dee"
+      "tag": "0.2.16",
+      "commit": "7365a274a138bc95bd57062b53655b41788e40e4",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-wallpaper-chooser/tar.gz/7365a274a138bc95bd57062b53655b41788e40e4",
+      "sha256": "a276089a9452039bf13700f383e35fc48bfbc832c3da7394683788a634b81d7a"
     },
     "gxde-launcher": {
       "tag": "6.0.31",
@@ -349,10 +349,10 @@
       }
     },
     "gxde-wallpaper-chooser": {
-      "version": "0.2.15",
+      "version": "0.2.16",
       "release": 1,
       "commits": {
-        "gxde-wallpaper-chooser": "eb95ccd2d9478f0536f567f23018c1cc83aba96f"
+        "gxde-wallpaper-chooser": "7365a274a138bc95bd57062b53655b41788e40e4"
       }
     },
     "gxde-launcher": {
