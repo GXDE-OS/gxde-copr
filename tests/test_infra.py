@@ -12,6 +12,26 @@ split = load('infra_split', 'packages/gxde-infra/split-files.py')
 
 
 class Infra(unittest.TestCase):
+    def test_plasma_startup_replaces_only_the_deepin_platform_theme(self):
+        script = infra.sources.PACKAGE / 'gxde-plasma-environment.sh'
+        with tempfile.TemporaryDirectory() as tmp:
+            systemctl = Path(tmp) / 'systemctl'
+            systemctl.write_text('#!/bin/sh\nprintf "%s\\n" "$MANAGER_ENV"\n')
+            systemctl.chmod(0o755)
+            for inherited, manager, expected in (
+                ('', 'QT_QPA_PLATFORMTHEME=deepin', 'kde'),
+                ('deepin', '', 'kde'),
+                ('qt6ct', 'QT_QPA_PLATFORMTHEME=deepin', 'qt6ct'),
+                ('', 'QT_QPA_PLATFORMTHEME=qt6ct', ''),
+            ):
+                with self.subTest(inherited=inherited, manager=manager):
+                    result = subprocess.check_output(
+                        ['/bin/sh', '-c', '. "$1"; printf "%s" "$QT_QPA_PLATFORMTHEME"',
+                         'sh', str(script)],
+                        env={'PATH': f'{tmp}:/usr/bin', 'MANAGER_ENV': manager,
+                             'QT_QPA_PLATFORMTHEME': inherited}, text=True)
+                    self.assertEqual(result, expected)
+
     def test_arch_release_preferred_and_annotated_tag_peeled(self):
         refs = ('a refs/tags/4.0.6-2\n'
                 'b refs/tags/4.0.6-gxde2\n'

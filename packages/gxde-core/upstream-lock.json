@@ -438,12 +438,12 @@
     },
     "gxde-core": {
       "version": "6.1.35",
-      "release": 2,
+      "release": 3,
       "commits": {}
     },
     "gxde-dock-neo": {
       "version": "1.0.5.gxde3",
-      "release": 2,
+      "release": 3,
       "commits": {
         "gxde-dock-neo": "b25a4d2af82502c165f67d764e9483090fa81d92"
       }

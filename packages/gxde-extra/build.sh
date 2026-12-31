@@ -108,6 +108,12 @@ CMAKE
         ;;
 esac
 
+if [[ $name == dde-clipboard ]]; then
+    desktop="$stage/etc/xdg/autostart/gxde-clipboard.desktop"
+    sed -i '/^OnlyShowIn=/d; /^\[Desktop Entry\]$/a OnlyShowIn=GXDE;Deepin;' "$desktop"
+    grep -Fqx 'OnlyShowIn=GXDE;Deepin;' "$desktop"
+fi
+
 # Arch/Debian installs may hardcode /usr/lib or a multiarch subdirectory.
 mkdir -p "$stage$libdir"
 for triplet in x86_64-linux-gnu aarch64-linux-gnu; do

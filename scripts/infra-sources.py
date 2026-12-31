@@ -103,8 +103,8 @@ base_prepare = sources.prepare
 
 def prepare(lock, destination):
     base_prepare(lock, destination)
-    shutil.copyfile(sources.PACKAGE / 'gxde-k9.tmpfiles.conf',
-                    destination / 'SOURCES/gxde-k9.tmpfiles.conf')
+    for name in ('gxde-k9.tmpfiles.conf', 'gxde-plasma-environment.sh'):
+        shutil.copyfile(sources.PACKAGE / name, destination / 'SOURCES' / name)
 
 
 sources.prepare = prepare

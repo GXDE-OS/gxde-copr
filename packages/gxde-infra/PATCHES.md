@@ -2,6 +2,13 @@
 
 当前新增源码补丁：**2 项**。
 
+## Plasma 会话隔离
+
+- K9 和 `gxde-config-after-desktop` 的自动启动仅用于 GXDE/Deepin 会话。
+- Plasma 启动时，如果 Qt 主题继承了上一场 GXDE 会话的 `deepin`，在系统启动
+  脚本中切回 KDE 平台主题。用户显式设置的其他 Qt 平台主题继续生效。
+- 仅调整 RPM 安装的会话配置，无新增源码补丁。
+
 ## SDK 文件归属（Release 4）
 
 - 按原安装路径将 `/usr/lib/pkgconfig`、旧 `/usr/lib` 下的开发链接、GIR 源描述和

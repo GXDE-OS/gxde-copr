@@ -12,6 +12,7 @@ Source21:       split-files.py
 Source22:       sources.sha256
 Source23:       upstream-lock.json
 Source24:       gxde-k9.tmpfiles.conf
+Source25:       gxde-plasma-environment.sh
 Patch0:         0001-network-utils-lrelease-path.patch
 Patch1:         0002-locale-helper-fedora-archive.patch
 ExclusiveArch:  x86_64 aarch64
@@ -114,6 +115,12 @@ rm -rf %{buildroot}/boot
 install -Dm644 deepin-keyring/keyrings/*.gpg -t %{buildroot}%{_datadir}/keyrings/
 make -C libgnome-keyring install DESTDIR=%{buildroot}
 make -C gxde-desktop-base install DESTDIR=%{buildroot} GXDE_CODENAME=zhuangzhuang
+install -Dm644 %{SOURCE25} %{buildroot}%{_sysconfdir}/xdg/plasma-workspace/env/10-gxde-theme.sh
+for entry in gxde-k9 gxde-config-after-desktop; do
+    desktop=%{buildroot}%{_sysconfdir}/xdg/autostart/$entry.desktop
+    sed -i '/^OnlyShowIn=/d; /^\[Desktop Entry\]$/a OnlyShowIn=GXDE;Deepin;' "$desktop"
+    grep -Fqx 'OnlyShowIn=GXDE;Deepin;' "$desktop"
+done
 # Do not force a Qt platform plugin globally.  Display-manager greeters source
 # profile.d before their Wayland compositor is ready; preferring dxcb/xcb there
 # makes both Plasma Login Manager and GXDM select XCB without a DISPLAY.

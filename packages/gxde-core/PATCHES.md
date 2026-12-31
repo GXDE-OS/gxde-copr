@@ -7,6 +7,7 @@
 - `gxde-core` 改为安装 `gxde-dock-neo`，锁定 `1.0.5-gxde3`。RPM 保留上游的
   `gxde-dock` 命令与 `com.deepin.dde.Dock` 服务名，补上 D-Bus 激活文件。
   Neo 依赖 GXTK7 提供 QML 的 `QtQuick.Controls.Gxde` 模块。
+- Dock 的 D-Bus 自动激活只接受 GXDE/Deepin 会话。
 - 旧 `gxde-dock-devel` 仅包含旧插件接口的头文件和开发元数据，升级后可以独立安装。
   文件管理器和系统监视器等保留现有构建接口。Neo 不加载旧 Dock 的插件。
 
