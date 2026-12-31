@@ -33,6 +33,10 @@
   同源的 `deepin-policy-ts-convert` 作为 Source104 携带。
   当上游改用可配置的工具路径或 Fedora 提供相同路径时，可移除此替换。
 
+`gio-qt6` 0.0.16-2 将头文件、`.pc` 和链接器用的 `.so` 符号链接移到
+`gio-qt6-devel`，实际运行库仍由 `gio-qt6` 提供。
+旧包中的 `.pc` 使日志查看器间接拉入 Qt6 和 glibmm 开发包；此次只调整 RPM 拆包。
+
 其余 Fedora 路径、依赖和构建选项适配在 spec 与 `build.sh` 中实现；
 Picker 首轮 COPR 构建 11177678 缺少 `Qt6GuiPrivateConfig.cmake`，Release 2
 仅补 `qt6-qtbase-private-devel` 构建依赖，没有修改上游源码。

@@ -172,8 +172,10 @@ def prepare_one(name, lock):
             content = tar.extractfile(member_name).read()
             (output / 'SOURCES' / output_name).write_bytes(content)
             checks.append(f'{hashlib.sha256(content).hexdigest()}  {output_name}')
-    for file in ('build.sh', 'split-files.py'):
-        shutil.copyfile(PACKAGE / file, output / 'SOURCES' / file)
+    sdk_package = name == 'gio-qt6'
+    splitter = core.PACKAGE if sdk_package else PACKAGE
+    shutil.copyfile(PACKAGE / 'build.sh', output / 'SOURCES/build.sh')
+    shutil.copyfile(splitter / 'split-files.py', output / 'SOURCES/split-files.py')
     patches = PACKAGE_PATCHES.get((name, item['tag']), [])
     for patch in patches:
         patch_source = PACKAGE / patch
@@ -182,6 +184,11 @@ def prepare_one(name, lock):
     (output / 'SOURCES/sources.sha256').write_text('\n'.join(checks) + '\n')
     (output / 'SOURCES/upstream-lock.json').write_text(json.dumps(item, indent=2) + '\n')
     spec = (PACKAGE / 'extra.spec.in').read_text()
+    devel_package = ('\n%package devel\n'
+                     'Summary:        Development files for gio-qt6\n'
+                     'Requires:       %{name}%{?_isa} = %{version}-%{release}\n'
+                     '\n%description devel\n'
+                     'Headers, pkg-config metadata and linker files for gio-qt6.\n')
     values = {'@NAME@': name, '@VERSION@': item['version'], '@RELEASE@': str(item['release']),
               '@TAG@': item['tag'], '@COMMIT@': commit, '@REPO@': meta['repo'],
               '@UPSTREAM@': meta['upstream'], '@SUMMARY@': meta['summary'],
@@ -196,6 +203,9 @@ def prepare_one(name, lock):
               '@BUILDREQS@': build_requires(name, meta),
               '@REQUIRES@': runtime_requires(name, meta),
               '@PROVIDES@': provides(name, meta),
+              '@DEVEL_PACKAGE@': devel_package if sdk_package else '',
+              '@SPLIT_ARGS@': ' %{_libdir}' if sdk_package else '',
+              '@DEVEL_FILES@': '\n%files devel -f devel.files' if sdk_package else '',
               '@DEBUG@': '%global debug_package %{nil}' if meta['build'] in ('copy', 'make') or
                          name == 'libimagevisualresult6' else '',
               '@ARCH@': 'BuildArch:      noarch' if meta['build'] in ('copy', 'make') else
@@ -287,8 +297,6 @@ def runtime_requires(name, meta):
 
 
 def provides(name, meta):
-    if name == 'gio-qt6':
-        return 'Provides:       gio-qt6-devel = %{version}-%{release}'
     if name == 'libimagevisualresult6':
         return 'Provides:       libimagevisualresult6-devel = %{version}-%{release}'
     aliases = {'dde-clipboard': 'deepin-clipboard', 'gxde-calculator': 'deepin-calculator',

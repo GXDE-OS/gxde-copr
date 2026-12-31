@@ -25,6 +25,7 @@ Source105:      deepin-desktop-ts-convert
 
 %description
 GXDE application packaged from the latest pinned upstream release tag.
+@DEVEL_PACKAGE@
 
 %prep
 (cd %{_sourcedir} && sha256sum -c %{SOURCE100})
@@ -42,10 +43,11 @@ bash %{SOURCE101} "%{name}" "%{source_tag}" "%{_libdir}" "%{_smp_build_ncpus}"
 %install
 cp -a stage/. %{buildroot}/
 find %{buildroot} -type f -name '*.la' -delete
-python3 %{SOURCE102} %{buildroot}
+python3 %{SOURCE102} %{buildroot}@SPLIT_ARGS@
 
 %files -f runtime.files
 %doc upstream-lock.json
+@DEVEL_FILES@
 
 %changelog
 * Fri Nov 06 2026 CharOfString <root@charofstring.cc> - @VERSION@-@RELEASE@

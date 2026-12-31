@@ -9,7 +9,7 @@
   },
   "gio-qt6": {
     "version": "0.0.16",
-    "release": 1,
+    "release": 2,
     "tag": "0.0.16",
     "commit": "f4661fae505962e63a181573d195cfb4ff510eb1",
     "url": "https://codeload.github.com/linuxdeepin/gio-qt/tar.gz/f4661fae505962e63a181573d195cfb4ff510eb1",
