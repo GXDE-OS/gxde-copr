@@ -1,12 +1,12 @@
 {
-  "version": "3.0.4.gxde2",
-  "release": 1,
+  "version": "3.1.0.gxde5",
+  "release": 3,
   "components": {
     "flakewm": {
-      "tag": "3.0.4-gxde2",
-      "commit": "53f387cb5d951d94b22612151a7fce5e5478be6b",
-      "url": "https://codeload.github.com/GXDE-OS/flake-wm/tar.gz/53f387cb5d951d94b22612151a7fce5e5478be6b",
-      "sha256": "afccc74b10ed354af24fb134aaf5d0d6d7d04b6c8c973c84c85ec44849b3fb82"
+      "tag": "3.1.0-gxde5",
+      "commit": "feb92286e90a9989879431fe5d6ed3588ec9a1c4",
+      "url": "https://codeload.github.com/GXDE-OS/flake-wm/tar.gz/feb92286e90a9989879431fe5d6ed3588ec9a1c4",
+      "sha256": "c1b34d1795bfa31a76c1c9ed54f5fe53e0b36bf2865dbb4df33e2743865be8c8"
     }
   }
 }

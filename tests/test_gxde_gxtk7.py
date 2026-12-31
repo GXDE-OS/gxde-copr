@@ -28,8 +28,8 @@ class GXTK7Sources(unittest.TestCase):
     def test_lock_contains_both_release_components(self):
         lock = json.loads(gxtk.LOCK_PATH.read_text())
         self.assertEqual({'gxde-bernese', 'gxde-gxtk7'}, set(lock))
-        self.assertEqual('1.0.3-gxde5', lock['gxde-bernese']['tag'])
-        self.assertEqual('0.1.1-3', lock['gxde-gxtk7']['tag'])
+        self.assertEqual('1.0.3-gxde8', lock['gxde-bernese']['tag'])
+        self.assertEqual('0.1.4-7', lock['gxde-gxtk7']['tag'])
 
     def test_prepared_specs_pin_sources_and_dependency_order(self):
         lock = json.loads(gxtk.LOCK_PATH.read_text())

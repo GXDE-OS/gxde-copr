@@ -5,7 +5,7 @@ Name:           gxde-gxtk7
 Version:        @VERSION@
 Release:        @RELEASE@%{?dist}
 Summary:        GXDE Qt Quick Controls style and component library
-License:        GPL-3.0-or-later
+License:        GPL-3.0-or-later AND Apache-2.0
 URL:            https://github.com/GXDE-OS/GXTK7
 Source0:        @URL@#/GXTK7-%{source_commit}.tar.gz
 Source1:        sources.sha256
@@ -14,6 +14,7 @@ Source3:        upstream-lock.json
 ExclusiveArch:  x86_64 aarch64
 BuildRequires:  gcc-c++ cmake ninja-build python3
 BuildRequires:  qt6-qtbase-devel qt6-qtdeclarative-devel
+BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  gxde-bernese-devel >= 1.0.3.gxde1
 Requires:       gxde-bernese >= 1.0.3.gxde1
 Provides:       gxtk7 = %{version}-%{release}
@@ -46,7 +47,7 @@ python3 %{SOURCE2} %{buildroot} %{_libdir}
 test -e %{buildroot}%{_libdir}/qt6/qml/QtQuick/Controls/Gxde/qmldir
 
 %files -f runtime.files
-%license upstream/LICENSE
+%license upstream/COPYING upstream/libs/qwindowkit/LICENSE
 %doc upstream/README.md upstream-lock.json
 
 %changelog

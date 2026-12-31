@@ -1,6 +1,6 @@
 {
   "version": "6.7.43",
-  "release": 9,
+  "release": 10,
   "components": {
     "dtk5common": {
       "tag": "6.7.43",
@@ -21,16 +21,16 @@
       "sha256": "5a0a45eb3700466691540860585982c0db6167b22eb15e1cf30932e1f5aefecf"
     },
     "dtk5gui": {
-      "tag": "6.7.43",
-      "commit": "2bd868437055c3f2487f8e5497eef0ae9ec834ac",
-      "url": "https://codeload.github.com/GXDE-OS/dtk5gui/tar.gz/2bd868437055c3f2487f8e5497eef0ae9ec834ac",
-      "sha256": "b34808a7ba9b92bce388e86247838bf6ad83e2117e779bf8ef38b79bb76fe277"
+      "tag": "6.7.44",
+      "commit": "97d2fb1926de7c7a90dc3470797f56d11348ddeb",
+      "url": "https://codeload.github.com/GXDE-OS/dtk5gui/tar.gz/97d2fb1926de7c7a90dc3470797f56d11348ddeb",
+      "sha256": "d43a758f18641ae982d93f94dc14bf8455ecb2e623e3169117077e3ae29047fe"
     },
     "dtk5widget": {
-      "tag": "6.7.43",
-      "commit": "38e828598ec6a53eb0f4070b7f7eca26c4bd06bc",
-      "url": "https://codeload.github.com/GXDE-OS/dtk5widget/tar.gz/38e828598ec6a53eb0f4070b7f7eca26c4bd06bc",
-      "sha256": "83c8fd96cec552776e0568a876e25b0cea6865e8d5a17d83224d98e606191794"
+      "tag": "6.7.44",
+      "commit": "3ec03537fc861a089cdbe41c621bf65202a1b826",
+      "url": "https://codeload.github.com/GXDE-OS/dtk5widget/tar.gz/3ec03537fc861a089cdbe41c621bf65202a1b826",
+      "sha256": "4392963e361ba2cccaec78fe82b4dff3e52fa67e709ce1189dbdcc82327dcd29"
     },
     "dde-qt5platform-plugins": {
       "tag": "5.6.34",

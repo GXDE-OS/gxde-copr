@@ -4,7 +4,7 @@ Name:           flakewm
 Version:        @VERSION@
 Release:        @RELEASE@%{?dist}
 Summary:        GXDE Wayland compositor
-License:        GPL-3.0-or-later
+License:        GPL-1.0-or-later AND GPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-2.1-or-later AND MIT AND MIT-CMU AND MulanPSL-2.0 AND BSD-3-Clause AND Apache-2.0 AND CC0-1.0
 URL:            https://github.com/GXDE-OS/flake-wm
 @SOURCES@
 Source100:      build.sh
@@ -18,6 +18,7 @@ BuildRequires:  glslang-devel hwdata-devel
 BuildRequires:  wayland-protocols-devel vulkan-headers
 BuildRequires:  systemd-devel
 BuildRequires:  qt6-qtbase-devel qt6-qtdeclarative-devel qt6-qt5compat-devel
+BuildRequires:  qt6-qtbase-private-devel
 
 BuildRequires:  pkgconfig(cairo) pkgconfig(glib-2.0) pkgconfig(json-c)
 BuildRequires:  pkgconfig(libdisplay-info) pkgconfig(libdrm)
@@ -30,6 +31,7 @@ BuildRequires:  mesa-libGL-devel mesa-libgbm-devel lcms2-devel
 BuildRequires:  pkgconfig(openssl) pkgconfig(pango) pkgconfig(pixman-1)
 BuildRequires:  pkgconfig(libseat) pkgconfig(libsystemd)
 BuildRequires:  pkgconfig(vulkan)
+BuildRequires:  pkgconfig(re2) pkgconfig(readline)
 BuildRequires:  pkgconfig(wayland-client) pkgconfig(wayland-server)
 BuildRequires:  xcb-util-errors-devel xcb-util-renderutil-devel xcb-util-wm-devel
 BuildRequires:  xorg-x11-server-Xwayland-devel
@@ -48,6 +50,8 @@ for the GXDE desktop environment.
 %setup -q -c -T -a 0
 mv flake-wm-%{commit0} flakewm
 cp %{SOURCE102} upstream-lock.json
+cp flakewm/tools/flakectl/hyprland/LICENSE flakewm/LICENSES/LICENSE.hyprland
+cp flakewm/tools/flakectl/hyprutils/LICENSE flakewm/LICENSES/LICENSE.hyprutils
 
 %build
 %set_build_flags
@@ -61,9 +65,10 @@ python3 %{SOURCE103} %{buildroot}
 %check
 test -x %{buildroot}%{_bindir}/flakewm
 test -x %{buildroot}%{_bindir}/startflakewm
+test -x %{buildroot}%{_bindir}/flakectl
 
 %files -f runtime.files
-%license flakewm/LICENSE
+%license flakewm/LICENSES/ flakewm/NOTICE
 %doc upstream-lock.json
 
 %changelog
