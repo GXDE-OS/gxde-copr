@@ -127,6 +127,14 @@
     "url": "https://codeload.github.com/GXDE-OS/deepin-log-viewer/tar.gz/ebef8c46c7bb51e4909075078b55d184d1025801",
     "sha256": "c8b7e629de1b4b78c2bae0db024a49c954a8139f861d604505aae9f0736116c4"
   },
+  "gxde-mail": {
+    "version": "1.0.4.1",
+    "release": 2,
+    "tag": "1.0.4-1",
+    "commit": "2a7494e93f565dc81bed64bc32144994ccad01be",
+    "url": "https://codeload.github.com/GXDE-OS/gxde-mail/tar.gz/2a7494e93f565dc81bed64bc32144994ccad01be",
+    "sha256": "5892a0a6664e981839bafb0da5da451d5299e7c04a8a2dd59b193ecfb5b73d03"
+  },
   "gxde-music": {
     "version": "4.0.2",
     "release": 4,

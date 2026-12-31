@@ -14,7 +14,7 @@ manifest = json.load(open('packages/gxde-extra/manifest.json'))
 assert sys.argv[1] == 'gxde-extra' or sys.argv[1] in manifest, f'Unknown gxde-extra package: {sys.argv[1]}'
 PY
 dnf -y install rpm-build redhat-rpm-config dnf5-plugins python3 shadow-utils
-for project in gxde-dtk5 gxde-dtk2 gxde-dtk6 gxde-dtk2-qt6 gxde-infra gxde-core gxde-extra; do
+for project in gxde-dtk5 gxde-dtk2 gxde-dtk6 gxde-dtk2-qt6 gxde-infra gxde-gxtk7 gxde-core gxde-extra; do
     dnf -y copr enable "charofstring/$project"
 done
 spec="/work/build/$name-rpmbuild/SPECS/$name.spec"

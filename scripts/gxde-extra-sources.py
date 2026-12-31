@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pin the remaining GXDE AUR applications to release tags and make SRPM trees."""
+"""Pin optional GXDE applications to release tags and make SRPM trees."""
 import argparse
 import concurrent.futures
 import hashlib
@@ -207,6 +207,8 @@ def prepare_one(name, lock):
               '@DEVEL_PACKAGE@': devel_package if sdk_package else '',
               '@SPLIT_ARGS@': ' %{_libdir}' if sdk_package else '',
               '@DEVEL_FILES@': '\n%files devel -f devel.files' if sdk_package else '',
+              '@LICENSE_FILES@': '%license upstream/COPYING upstream/NOTICE upstream/LICENSES/'
+                                if name == 'gxde-mail' else '',
               '@DEBUG@': '%global debug_package %{nil}' if meta['build'] in ('copy', 'make') or
                          name == 'libimagevisualresult6' else '',
               '@ARCH@': 'BuildArch:      noarch' if meta['build'] in ('copy', 'make') else
@@ -221,9 +223,10 @@ def prepare_meta():
     output = ROOT / 'build/gxde-extra-rpmbuild'
     for directory in ('SOURCES', 'SPECS', 'BUILD', 'BUILDROOT', 'RPMS', 'SRPMS'):
         (output / directory).mkdir(parents=True, exist_ok=True)
-    applications = sorted(name for name, item in MANIFEST.items() if item['aur'])
+    applications = sorted(name for name, item in MANIFEST.items()
+                          if item.get('include_in_meta', bool(item['aur'])))
     if not applications:
-        raise ValueError('No optional AUR applications in manifest')
+        raise ValueError('No optional applications in manifest')
     readme = ('This package installs every GXDE optional application in the\n'
               'charofstring/gxde-extra COPR project:\n\n' +
               '\n'.join(applications) + '\n')
@@ -246,6 +249,18 @@ def build_requires(name, meta):
                 'BuildRequires:  qt5-qtbase-devel qt6-qtbase-devel glibmm2.4-devel')
     if name == 'libimagevisualresult6':
         return 'BuildRequires:  gcc-c++ cmake ninja-build'
+    if name == 'gxde-mail':
+        return '\n'.join('BuildRequires:  ' + part for part in (
+            'gcc gcc-c++ libstdc++-static cmake make ninja-build pkgconf-pkg-config',
+            'autoconf automake libtool chrpath',
+            'pkgconfig(libsecret-1) pkgconfig(wayland-client)',
+            'libX11-devel libxcb-devel',
+            'qt6-qtbase-devel qt6-qtdeclarative-devel qt6-qtsvg-devel qt6-qtwebengine-devel',
+            'gxde-gxtk7',
+            'pkgconfig(glib-2.0) pkgconfig(openssl) pkgconfig(libsasl2)',
+            'pkgconfig(libcurl) pkgconfig(libcares) pkgconfig(libxml-2.0)',
+            'libtidy-devel libicu-devel libuuid-devel pkgconfig(zlib) pkgconfig(liblzma)',
+        ))
     reqs = ['gcc gcc-c++ make pkgconf-pkg-config python3 gettext',
             'qt6-qtbase-devel qt6-qttools-devel qt6-linguist',
             'qt6-qtsvg-devel qt6-qtdeclarative-devel qt6-qt5compat-devel',
@@ -275,6 +290,10 @@ def build_requires(name, meta):
 
 
 def runtime_requires(name, meta):
+    if name == 'gxde-mail':
+        return ('Requires:       gxde-gxtk7 qt6-qtdeclarative qt6-qtwebengine libtidy\n'
+                'Requires:       gnome-keyring gnome-online-accounts gnome-online-accounts-gtk\n'
+                'Requires:       cyrus-sasl-plain')
     if name == 'gxde-downloader-neo':
         return 'Requires:       spark-webapp-runtime aria2 unzip python3 python3-requests bash'
     if name == 'gxde-hardware-viewer':

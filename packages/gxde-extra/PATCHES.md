@@ -43,6 +43,12 @@
 音乐播放器和阅读器安装的链接器符号链接同样拆入 `-devel`。
 剪贴板的 XDG 自动启动仅用于 GXDE/Deepin 会话。
 
+`gxde-mail` 使用已打包的 GXTK7，构建时由上游 `lib/make-mailsync` 离线编译
+正式标签附带的 MailSync 源码。邮件守护进程只在 GXDE/Deepin 自动启动，其他桌面上
+可从客户端按需启动。COPR 11634919 中 MailSync 带有上游 `/opt/openssl/lib` 和
+临时构建目录的 RUNPATH，打包前用 `chrpath --delete` 移除，动态库由 Fedora 提供。
+以上为 RPM 构建和安装配置，无新增源码补丁。
+
 其余 Fedora 路径、依赖和构建选项适配在 spec 与 `build.sh` 中实现；
 Picker 首轮 COPR 构建 11177678 缺少 `Qt6GuiPrivateConfig.cmake`，Release 2
 仅补 `qt6-qtbase-private-devel` 构建依赖，没有修改上游源码。

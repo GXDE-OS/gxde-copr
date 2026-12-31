@@ -12,22 +12,22 @@ spec.loader.exec_module(extra)
 
 
 class ExtraSourceTests(unittest.TestCase):
-    def test_manifest_and_lock_cover_25_aur_packages_and_helpers(self):
+    def test_manifest_and_lock_cover_applications_and_helpers(self):
         manifest = json.loads((ROOT / 'packages/gxde-extra/manifest.json').read_text())
         lock = json.loads((ROOT / 'packages/gxde-extra/upstream-lock.json').read_text())
-        self.assertEqual(27, len(manifest))
+        self.assertEqual(28, len(manifest))
         self.assertEqual(25, sum(bool(item['aur']) for item in manifest.values()))
         self.assertEqual(set(manifest), set(lock))
         self.assertEqual('copy', manifest['gxde-downloader-neo']['build'])
         self.assertEqual('qmake6', manifest['gxde-voice-recorder']['build'])
 
-    def test_metapackage_requires_each_aur_application_only(self):
+    def test_metapackage_requires_optional_applications_and_mail(self):
         extra.prepare_meta()
         spec = (ROOT / 'build/gxde-extra-rpmbuild/SPECS/gxde-extra.spec').read_text()
         requires = {line.split(':', 1)[1].strip() for line in spec.splitlines()
                     if line.startswith('Requires:')}
         expected = {name for name, item in extra.MANIFEST.items() if item['aur']}
-        self.assertEqual(expected, requires)
+        self.assertEqual(expected | {'gxde-mail'}, requires)
         self.assertNotIn('gio-qt6', requires)
         self.assertNotIn('libimagevisualresult6', requires)
 

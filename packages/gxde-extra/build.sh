@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build one pinned GXDE optional AUR application in the RPM working tree.
+# Build one pinned optional GXDE application in the RPM working tree.
 set -euo pipefail
 name=$1 tag=$2 libdir=$3 jobs=$4
 stage="$PWD/stage"
@@ -73,6 +73,13 @@ case "$name" in
                     "-DQt6_LRELEASE_EXECUTABLE=$PWD/toolbin/lrelease")
         case "$name" in
             gxde-clone) cmake_opts+=(-DDISABLE_DFM_PLUGIN=YES) ;;
+            gxde-mail)
+                (cd upstream && sh lib/make-mailsync "$PWD/../mailsync-build" "$jobs")
+                # The bundled libraries are static and the shared ones use Fedora's system paths.
+                chrpath --delete "$PWD/mailsync-build/mailsync/mailsync"
+                cmake_opts+=(-DGXDE_MAIL_GXTK=SYSTEM -DCMAKE_INSTALL_SYSCONFDIR=/etc
+                             "-DGXDE_MAIL_MAILSYNC=$PWD/mailsync-build/mailsync/mailsync")
+                ;;
             gio-qt6) cmake_opts+=(-DBUILD_UTILS=OFF -DBUILD_DOCS=OFF) ;;
             libimagevisualresult6) cmake_opts+=(-DSUPPORT_QT6=ON) ;;
             gxde-reader) cmake_opts+=("-DCMAKE_CXX_FLAGS=$CXXFLAGS -include cstdint") ;;
@@ -108,8 +115,16 @@ CMAKE
         ;;
 esac
 
-if [[ $name == dde-clipboard ]]; then
-    desktop="$stage/etc/xdg/autostart/gxde-clipboard.desktop"
+if [[ $name == gxde-mail ]]; then
+    rm -r "$stage/usr/share/doc/gxde-mail"
+fi
+case "$name" in
+    dde-clipboard) desktop=gxde-clipboard ;;
+    gxde-mail) desktop=gxde-mail-daemon ;;
+    *) desktop= ;;
+esac
+if [[ -n $desktop ]]; then
+    desktop="$stage/etc/xdg/autostart/$desktop.desktop"
     sed -i '/^OnlyShowIn=/d; /^\[Desktop Entry\]$/a OnlyShowIn=GXDE;Deepin;' "$desktop"
     grep -Fqx 'OnlyShowIn=GXDE;Deepin;' "$desktop"
 fi

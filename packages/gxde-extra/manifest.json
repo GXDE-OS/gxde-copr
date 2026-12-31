@@ -135,6 +135,15 @@
     "build": "cmake",
     "license": "GPL-3.0-or-later"
   },
+  "gxde-mail": {
+    "repo": "GXDE-OS/gxde-mail",
+    "upstream": "gxde-mail",
+    "aur": null,
+    "include_in_meta": true,
+    "summary": "Mail client for GXDE",
+    "build": "cmake",
+    "license": "GPL-3.0-or-later AND GPL-3.0-only AND Apache-2.0 AND MIT AND BSD-2-Clause AND BSD-3-Clause AND Unicode-3.0"
+  },
   "gxde-music": {
     "repo": "GXDE-OS/gxde-music",
     "upstream": "gxde-music",

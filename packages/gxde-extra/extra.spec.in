@@ -47,6 +47,7 @@ python3 %{SOURCE102} %{buildroot}@SPLIT_ARGS@
 
 %files -f runtime.files
 %doc upstream-lock.json
+@LICENSE_FILES@
 @DEVEL_FILES@
 
 %changelog
