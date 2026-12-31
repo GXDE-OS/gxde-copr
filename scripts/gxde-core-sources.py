@@ -200,8 +200,8 @@ GROUPS = {
             # alsa gdk-3.0 gdk-pixbuf-2.0 gdk-pixbuf-xlib-2.0 gdk-x11-3.0
             # glib-2.0 libcanberra libpulse libpulse-simple x11.
             'gdk-pixbuf2-xlib-devel pkgconfig(libcanberra)',
-            # sni-server/garma pkg_check_modules needs libcjson.
-            'cjson-devel',
+            # The SNI server needs libcjson, and Garma uses Bernese Qt6.
+            'cjson-devel gxde-bernese-devel',
             # deepin-menu (qmake6) includes <LayerShellQt/Shell>;
             # globalmenu-service is Qt5-based: KF5Config/KF5CoreAddons/
             # KF5WindowSystem + Qt5X11Extras (QT5 set covers the Qt side).
@@ -252,7 +252,7 @@ GROUPS = {
                        'desktop and disk mount plugins.',
         'br': BASE + QT6 + DTK + X11 + [
             'gsettings-qt6-devel layer-shell-qt-devel libdbusmenu-lxqt-devel',
-            'kf6-kwindowsystem-devel libxdo-devel',
+            'kf6-kwindowsystem-devel libxdo-devel pkgconfig(libpulse)',
             'gxde-libs-devel gxde-dock-devel gxde-bernese-devel',
         ],
         'devel': True, 'tools': (), 'debug_package': True,
@@ -312,7 +312,7 @@ GROUPS = {
                        'dde-shutdown).',
         'br': BASE + QT5 + QT6 + DTK + X11 + SYS + [
             'lightdm-qt5-devel lightdm-qt6-devel',
-            'kf6-kwindowsystem-devel layer-shell-qt-devel',
+            'kf6-kwindowsystem-devel layer-shell-qt-devel gxde-bernese-devel',
             'perl-interpreter perl-XML-LibXML perl-Config-Tiny',
         ],
         'devel': False, 'tools': ('desktop',), 'debug_package': True,
@@ -328,7 +328,7 @@ GROUPS = {
                        'X11/Wayland session-lock integration.',
         'br': BASE + QT6 + DTK + X11 + [
             'pam-devel systemd-devel gsettings-qt6-devel layer-shell-qt-devel',
-            'wayland-protocols-devel qt6-qtvirtualkeyboard-devel',
+            'wayland-protocols-devel qt6-qtvirtualkeyboard-devel qt6-qtmultimedia-devel',
         ],
         'devel': False, 'tools': (), 'debug_package': True,
         'requires': [

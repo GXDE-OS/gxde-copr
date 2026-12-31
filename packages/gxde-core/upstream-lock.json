@@ -49,22 +49,22 @@
       "sha256": "bf1cfa9fa06c3972c1652b0ed6ecdf4d9a3ac67c1a1ee3538bf964e386e61228"
     },
     "deepin-daemon": {
-      "tag": "4.0.18",
-      "commit": "293d742797c09c6657a7371f4238fc5cbd12bb41",
-      "url": "https://codeload.github.com/GXDE-OS/deepin-daemon/tar.gz/293d742797c09c6657a7371f4238fc5cbd12bb41",
-      "sha256": "20a8ae352f382c19a250873664fe40ce5be97deff57d3c713cf0a5946cb00b38"
+      "tag": "4.0.29",
+      "commit": "c371c59359ed8933f014864729c952469acbdc03",
+      "url": "https://codeload.github.com/GXDE-OS/deepin-daemon/tar.gz/c371c59359ed8933f014864729c952469acbdc03",
+      "sha256": "003388c28979b44437592ebad760fb792e6d0e48fa49f9be9d6d8ceae3206747"
     },
     "gxde-daemon": {
-      "tag": "1.3.17",
-      "commit": "9bdf273c57c1baef102bdf185b822907f9cf9c4a",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-daemon/tar.gz/9bdf273c57c1baef102bdf185b822907f9cf9c4a",
-      "sha256": "3d7d9389cbed73f84b3c8bff238da67be3635f740f9121203ca37aa9008f0b8a"
+      "tag": "1.3.26",
+      "commit": "e05cf6118563928fb888f0c6008b80a4cf019f61",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-daemon/tar.gz/e05cf6118563928fb888f0c6008b80a4cf019f61",
+      "sha256": "afb82fb1551f4226211319c3bdb185fecfe267c4eff43f8a0a8aedfba29ba341"
     },
     "startgxde": {
-      "tag": "4.0.19",
-      "commit": "ecceef678b028f5775d5cdc5068b8bcc2d8edd58",
-      "url": "https://codeload.github.com/GXDE-OS/startgxde/tar.gz/ecceef678b028f5775d5cdc5068b8bcc2d8edd58",
-      "sha256": "2c4563aed0eb5104d4c2d6e6a558b9f54940e1c64a9b42ae561ca8d09f45eb3c"
+      "tag": "4.0.24",
+      "commit": "9f197acaaccbb886a94de629ae6f2e88b1dd80b4",
+      "url": "https://codeload.github.com/GXDE-OS/startgxde/tar.gz/9f197acaaccbb886a94de629ae6f2e88b1dd80b4",
+      "sha256": "cae6be87cc10415693753962860a8f29e8f98225e45cbfdab9a5d716ab136c21"
     },
     "deepin-menu": {
       "tag": "6.0.1-arch1",
@@ -98,10 +98,10 @@
       "sha256": "369cb7d9b9fe98001479e75d2fc60407d50b52cbbbef2868c6a44f97ad225cec"
     },
     "garma": {
-      "tag": "2.0.0-arch1",
-      "commit": "dedfd08268ed0f2dcb356cd8544f708d116bfe00",
-      "url": "https://codeload.github.com/GXDE-OS/garma/tar.gz/dedfd08268ed0f2dcb356cd8544f708d116bfe00",
-      "sha256": "33922004932faa40f9c2ba4ea4c4502acf37771c8d0f28f1fdef6cad77cc41f7"
+      "tag": "2.0.1",
+      "commit": "62545fd6360694f7c121d40056a8336c83973f5e",
+      "url": "https://codeload.github.com/GXDE-OS/garma/tar.gz/62545fd6360694f7c121d40056a8336c83973f5e",
+      "sha256": "3fb98b4d1ca59cf0187fed59327aae3f779408d54a611c9b88d64dfe74c62610"
     },
     "gxde-polkit-agent": {
       "tag": "1.0.3",
@@ -116,60 +116,60 @@
       "sha256": "88325c9a19ec09d604c96fcdb2bee4f10dbed440de9a034159c685185b260d4a"
     },
     "gxde-dock": {
-      "tag": "6.0.42",
-      "commit": "12a3c47a5fc597973940f5ffaa339f26828ee25a",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-dock/tar.gz/12a3c47a5fc597973940f5ffaa339f26828ee25a",
-      "sha256": "1e76c962542e26c047b3f40286ce754638a6ef79fd80bc588cf29c03c22b65a2"
+      "tag": "6.0.54",
+      "commit": "fddcbca48505d126e54f84128a557adde20ffd9f",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-dock/tar.gz/fddcbca48505d126e54f84128a557adde20ffd9f",
+      "sha256": "facd99d2b9c6afb859a47fcaad7b7e842962b50ae23c653d1f102f80280348fb"
     },
     "gxde-top-panel": {
-      "tag": "2.0.4",
-      "commit": "b015bc38c8f6ba094f488f4db5045e7f6cef2fac",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-top-panel/tar.gz/b015bc38c8f6ba094f488f4db5045e7f6cef2fac",
-      "sha256": "7c57bc8608a4240f8d03bbe766765d83718a324a85e140c9ed5deceeeb3f546a"
+      "tag": "2.0.5",
+      "commit": "13154e079498e415a3de5873fc72f67f166c82be",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-top-panel/tar.gz/13154e079498e415a3de5873fc72f67f166c82be",
+      "sha256": "f78cbf6747e6b98aa183906d5b4f3064270662a57f241cbd1f74ee0019d0c696"
     },
     "gxde-top-panel-plugins": {
-      "tag": "6.1.2",
-      "commit": "8f1209c4bc645a61a4b28cdc334c95a128a6570f",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-top-panel-plugins/tar.gz/8f1209c4bc645a61a4b28cdc334c95a128a6570f",
+      "tag": "6.1.5",
+      "commit": "92f32bf340ecf1a3e740613741d9d226b4c215b4",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-top-panel-plugins/tar.gz/92f32bf340ecf1a3e740613741d9d226b4c215b4",
       "branch": "d20",
-      "sha256": "2e1744bed24c2caae90ef8cb4aa59c07793c47bbc54dccb8cf88b5fce91aa2b0"
+      "sha256": "bc9e6fbb87434a313ff393334d70abe28ae62e9e975a3f22c840bee4c4449ad0"
     },
     "gxde-control-center": {
-      "tag": "6.1.8",
-      "commit": "91ff3c83b9f425e656aabf3e952834f41ea902f9",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-control-center/tar.gz/91ff3c83b9f425e656aabf3e952834f41ea902f9",
-      "sha256": "b32708eab154f784c1923d271f6c606148811a2fb71122e5b57873419daabab7"
+      "tag": "6.1.35",
+      "commit": "17fe8fd2d6109732ea906512689e73c2e763c621",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-control-center/tar.gz/17fe8fd2d6109732ea906512689e73c2e763c621",
+      "sha256": "b462cc62f0c165fbac3ebbd6034a7798ba9a9895fc5526a48c9c1628cfa2c2b1"
     },
     "gxde-wallpaper-chooser": {
-      "tag": "0.2.8",
-      "commit": "f8bdbd8ecbe9544e8f77cd1ba29b0b39a6aa55ae",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-wallpaper-chooser/tar.gz/f8bdbd8ecbe9544e8f77cd1ba29b0b39a6aa55ae",
-      "sha256": "f5ad7132dd9a8d7dfb9683061199f02f3caa5619da30d0b62244d8d734ce8440"
+      "tag": "0.2.15",
+      "commit": "eb95ccd2d9478f0536f567f23018c1cc83aba96f",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-wallpaper-chooser/tar.gz/eb95ccd2d9478f0536f567f23018c1cc83aba96f",
+      "sha256": "b129942930b5c6bf8fc5e875fface3821ff0b6cbffa6e9a5ab59867b66ac7dee"
     },
     "gxde-launcher": {
-      "tag": "6.0.28",
-      "commit": "6aa214e5c3830554fa889aa43fb76a9725aea549",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-launcher/tar.gz/6aa214e5c3830554fa889aa43fb76a9725aea549",
-      "sha256": "973a55df262a4265a2d2fd7fe03b489a154883f8defbee1b9760b69a2b18d204"
+      "tag": "6.0.31",
+      "commit": "9b923db704bdfe78684f58bb88e6b4c39e13aac7",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-launcher/tar.gz/9b923db704bdfe78684f58bb88e6b4c39e13aac7",
+      "sha256": "9977d4a8cf5c5c3d0c8fa6a7084be6342612a49b56a9f6cf8347ee2dc9102952"
     },
     "gxde-session-ui": {
-      "tag": "5.1.7",
-      "commit": "d68593d7698740654357ce1513c852355de01320",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-session-ui/tar.gz/d68593d7698740654357ce1513c852355de01320",
-      "sha256": "388f4acb3df1e79c4e002829999004e1aab14320643bd1a303689c2a992202a9"
+      "tag": "5.2.0",
+      "commit": "0014105d3ce2345829526e66178cb428b5f6b291",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-session-ui/tar.gz/0014105d3ce2345829526e66178cb428b5f6b291",
+      "sha256": "ef9a0a214f6fb314980022b256c8e7efc3a07a53fe62662d38da9d8c202bf415"
     },
     "gxde-lock": {
-      "tag": "2.0.0-gxde3",
-      "commit": "77b96a6eb5f8b94ca02b493eb14feca93a1cf6d3",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-lock/tar.gz/77b96a6eb5f8b94ca02b493eb14feca93a1cf6d3",
-      "sha256": "be8d252334d340ec77e57aa2eed661a2f648df64ac5b1626ec9df7806149d9ad"
+      "tag": "2.0.0-gxde10",
+      "commit": "7bb6e92db553bbdfa55b11e08591a7c29747636e",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-lock/tar.gz/7bb6e92db553bbdfa55b11e08591a7c29747636e",
+      "sha256": "157d23015c82605f7bbc1218696921c780fbbe9e3bfea1aeb7c5cdc0e40f34c0"
     },
     "gxde-file-manager": {
-      "tag": "6.4.21",
-      "commit": "2ac1e7dc79ef5177499225b620f46d423667dd24",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-file-manager/tar.gz/2ac1e7dc79ef5177499225b620f46d423667dd24",
+      "tag": "6.4.48",
+      "commit": "7f9ddb8cfcf95ecef56a5d641e5b733c2a261578",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-file-manager/tar.gz/7f9ddb8cfcf95ecef56a5d641e5b733c2a261578",
       "branch": "char/qt6_migration",
-      "sha256": "a842b6fe38d0f42192e937b4142ef244573fb0520bff381fc15c4b627f2b4268"
+      "sha256": "a1cf8e6486112d3248e07e079216032932a5ead700ad3e953d4bd1d94d4f67d3"
     },
     "gxde-file-manager-integration": {
       "tag": "0.2.2-arch1",
@@ -184,11 +184,11 @@
       "sha256": "997ce64c5ec2946a45bb9c15234c75a43de44e9a8e0b9ed07e2ba5d2480ac2a8"
     },
     "gxde-terminal": {
-      "tag": "7.0.12-2",
-      "commit": "802d9a677aa279cf72d89ce35225a838415a88da",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-terminal/tar.gz/802d9a677aa279cf72d89ce35225a838415a88da",
+      "tag": "7.0.12-7",
+      "commit": "55148b55444fa7150065bb7d3ec95920b5588c25",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-terminal/tar.gz/55148b55444fa7150065bb7d3ec95920b5588c25",
       "branch": "dtk6",
-      "sha256": "ee38d9883b9fa133269b80efd1128d6df2d7a050da786a699fafe4410ff6fbdd"
+      "sha256": "2a195dc15f0dda173c67db6764896552fe8b40e8c2f4ccf9f5eb9e9b32e43e0f"
     },
     "dde-grand-search": {
       "tag": "6.0.39-arch1",
@@ -246,10 +246,10 @@
       "sha256": "00f938e2aed1c7017dd98cb5b0eb46cb8eba628dd2b8b7eb2954a370d573c57a"
     },
     "gxde-app-installer": {
-      "tag": "1.1.2-arch1",
-      "commit": "e99bc0031dac15b4c5459d0511f0d1ca9e78345c",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-app-installer/tar.gz/e99bc0031dac15b4c5459d0511f0d1ca9e78345c",
-      "sha256": "1beb2b77301b72457fccb31a27e62cd4849252c88c6977db4748c9fcbb18e3d5"
+      "tag": "1.1.3",
+      "commit": "0b83e09593a7af1a821c3118623c43cf866e7bca",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-app-installer/tar.gz/0b83e09593a7af1a821c3118623c43cf866e7bca",
+      "sha256": "1333f52e01dbd8838739ceb7c7beba826034ce5f2a3a96467a715584f1f9304d"
     },
     "gxde-app-upgrader": {
       "tag": "1.6.5-arch1",
@@ -258,10 +258,10 @@
       "sha256": "49f7488f96fe2e79c7ee8b05483a43c72c250d880ed199a759edff3348c7474c"
     },
     "gxde-app-uninstaller": {
-      "tag": "1.6.3-arch1",
-      "commit": "196e28ba3a83d2d0216f9b88cdb33e556855b028",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-app-uninstaller/tar.gz/196e28ba3a83d2d0216f9b88cdb33e556855b028",
-      "sha256": "51e934b7a7f8599e30432fc987888bb0607cb916df5484947f674438caac916c"
+      "tag": "v1.6.6",
+      "commit": "069865a53f43b4ffe59b64cd522a61419de0d770",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-app-uninstaller/tar.gz/069865a53f43b4ffe59b64cd522a61419de0d770",
+      "sha256": "7337f12532a8cb004b57cb1397c4b19704a03d2edcf4a6ee13fb51f76e6a69a7"
     },
     "deepin-service-manager": {
       "tag": "1.0.22-arch1",
@@ -270,10 +270,10 @@
       "sha256": "dbf2cd2999f89d0f6d5d90177563575b9cbe1adb4127d2a601f05a47b996b032"
     },
     "gxde-requ": {
-      "tag": "1.4.5-arch1",
-      "commit": "f46b98efeb829506bfa241b567eea4d5c04d179e",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-requ/tar.gz/f46b98efeb829506bfa241b567eea4d5c04d179e",
-      "sha256": "4f3b169999ab6b2ec1b9f1262cf5cea541984ea6d2f479374fbf2b3ea249b9a3"
+      "tag": "1.4.9",
+      "commit": "726202016553e2e1681404eba4c4266ec0598802",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-requ/tar.gz/726202016553e2e1681404eba4c4266ec0598802",
+      "sha256": "7c7efa29c32a02c820623f07511e4e99eeea30f02d2051bc3d1ffcc27e180779"
     }
   },
   "groups": {
@@ -298,18 +298,18 @@
       }
     },
     "gxde-daemon": {
-      "version": "4.0.18",
-      "release": 1,
+      "version": "4.0.29",
+      "release": 2,
       "commits": {
-        "deepin-daemon": "293d742797c09c6657a7371f4238fc5cbd12bb41",
-        "gxde-daemon": "9bdf273c57c1baef102bdf185b822907f9cf9c4a",
-        "startgxde": "ecceef678b028f5775d5cdc5068b8bcc2d8edd58",
+        "deepin-daemon": "c371c59359ed8933f014864729c952469acbdc03",
+        "gxde-daemon": "e05cf6118563928fb888f0c6008b80a4cf019f61",
+        "startgxde": "9f197acaaccbb886a94de629ae6f2e88b1dd80b4",
         "deepin-menu": "280f6255ab4699368214610111a24ff0df32deb0",
         "gxde-sni-server": "6b24f3d20b08039f193457e7fd2d271b7cfbf884",
         "gxde-globalmenu-service": "6ca199f6f3a32593a92c323ea65f9064b9855c6b",
         "gxde-wayland-gtk-menu": "64d272f3526b456de0896a1b807dbba6c1265fe8",
         "transhell": "b9a0f7ff382cfb204c28cf85540d28b27cad8737",
-        "garma": "dedfd08268ed0f2dcb356cd8544f708d116bfe00"
+        "garma": "62545fd6360694f7c121d40056a8336c83973f5e"
       }
     },
     "gxde-polkit-agent": {
@@ -321,69 +321,69 @@
       }
     },
     "gxde-dock": {
-      "version": "6.0.42",
+      "version": "6.0.54",
       "release": 1,
       "commits": {
-        "gxde-dock": "12a3c47a5fc597973940f5ffaa339f26828ee25a"
+        "gxde-dock": "fddcbca48505d126e54f84128a557adde20ffd9f"
       }
     },
     "gxde-top-panel": {
-      "version": "2.0.4",
-      "release": 1,
+      "version": "2.0.5",
+      "release": 3,
       "commits": {
-        "gxde-top-panel": "b015bc38c8f6ba094f488f4db5045e7f6cef2fac",
-        "gxde-top-panel-plugins": "8f1209c4bc645a61a4b28cdc334c95a128a6570f"
+        "gxde-top-panel": "13154e079498e415a3de5873fc72f67f166c82be",
+        "gxde-top-panel-plugins": "92f32bf340ecf1a3e740613741d9d226b4c215b4"
       }
     },
     "gxde-control-center": {
-      "version": "6.1.8",
+      "version": "6.1.35",
       "release": 1,
       "commits": {
-        "gxde-control-center": "91ff3c83b9f425e656aabf3e952834f41ea902f9"
+        "gxde-control-center": "17fe8fd2d6109732ea906512689e73c2e763c621"
       }
     },
     "gxde-wallpaper-chooser": {
-      "version": "0.2.8",
+      "version": "0.2.15",
       "release": 1,
       "commits": {
-        "gxde-wallpaper-chooser": "f8bdbd8ecbe9544e8f77cd1ba29b0b39a6aa55ae"
+        "gxde-wallpaper-chooser": "eb95ccd2d9478f0536f567f23018c1cc83aba96f"
       }
     },
     "gxde-launcher": {
-      "version": "6.0.28",
+      "version": "6.0.31",
       "release": 1,
       "commits": {
-        "gxde-launcher": "6aa214e5c3830554fa889aa43fb76a9725aea549"
+        "gxde-launcher": "9b923db704bdfe78684f58bb88e6b4c39e13aac7"
       }
     },
     "gxde-session-ui": {
-      "version": "5.1.7",
-      "release": 1,
+      "version": "5.2.0",
+      "release": 2,
       "commits": {
-        "gxde-session-ui": "d68593d7698740654357ce1513c852355de01320"
+        "gxde-session-ui": "0014105d3ce2345829526e66178cb428b5f6b291"
       }
     },
     "gxde-lock": {
-      "version": "2.0.0.gxde3",
-      "release": 1,
+      "version": "2.0.0.gxde10",
+      "release": 2,
       "commits": {
-        "gxde-lock": "77b96a6eb5f8b94ca02b493eb14feca93a1cf6d3"
+        "gxde-lock": "7bb6e92db553bbdfa55b11e08591a7c29747636e"
       }
     },
     "gxde-file-manager": {
-      "version": "6.4.21",
+      "version": "6.4.48",
       "release": 1,
       "commits": {
-        "gxde-file-manager": "2ac1e7dc79ef5177499225b620f46d423667dd24",
+        "gxde-file-manager": "7f9ddb8cfcf95ecef56a5d641e5b733c2a261578",
         "gxde-file-manager-integration": "be68918398014ed9b3af1220801159faf9a97d2f",
         "util-dfm": "7c04f21794d182510017b5507ee13acdde126fa8"
       }
     },
     "gxde-terminal": {
-      "version": "7.0.12.2",
+      "version": "7.0.12.7",
       "release": 1,
       "commits": {
-        "gxde-terminal": "802d9a677aa279cf72d89ce35225a838415a88da"
+        "gxde-terminal": "55148b55444fa7150065bb7d3ec95920b5588c25"
       }
     },
     "gxde-search": {
@@ -396,7 +396,7 @@
     },
     "gxde-screensaver": {
       "version": "6.5.12.1",
-      "release": 1,
+      "release": 2,
       "commits": {
         "deepin-screensaver": "a2b8e8c787a1196a915881b31a60e82d6fda0618",
         "gxde-time-screensaver": "1b53f0b159727eb46c338af92c10f2ef8c26a5b6"
@@ -421,17 +421,17 @@
     },
     "gxde-app-management": {
       "version": "1.0.22.1",
-      "release": 2,
+      "release": 3,
       "commits": {
-        "gxde-app-installer": "e99bc0031dac15b4c5459d0511f0d1ca9e78345c",
+        "gxde-app-installer": "0b83e09593a7af1a821c3118623c43cf866e7bca",
         "gxde-app-upgrader": "0e2cb3ca90fdb0fce7e8284c2f780b23bb9b49df",
-        "gxde-app-uninstaller": "196e28ba3a83d2d0216f9b88cdb33e556855b028",
+        "gxde-app-uninstaller": "069865a53f43b4ffe59b64cd522a61419de0d770",
         "deepin-service-manager": "3e36a7ced86068b968ea30b5c45a3ffec79c89bc",
-        "gxde-requ": "f46b98efeb829506bfa241b567eea4d5c04d179e"
+        "gxde-requ": "726202016553e2e1681404eba4c4266ec0598802"
       }
     },
     "gxde-core": {
-      "version": "6.1.8",
+      "version": "6.1.35",
       "release": 1,
       "commits": {}
     }

@@ -4,7 +4,6 @@ set -euo pipefail
 libdir=$1 jobs=$2 common=$3
 . "$common"
 
-_cmake gxde-top-panel-plugins
 # gxde-top-panel's CMakeLists runs `apt --version` to pick the deb.cmake
 # install branch; the other branch still uses the old filenames. Provide an
 # apt stub so it takes the deb.cmake branch (matching AUR).
@@ -15,6 +14,8 @@ chmod +x "$PWD/apt-stub/apt"
 # which is NOTFOUND on Fedora; pre-set the cache var to the toolbin shim.
 PATH="$PWD/apt-stub:$PATH" _cmake gxde-top-panel \
     -DQT_LRELEASE_EXECUTABLE="$toolbin/lrelease"
+# The plugins discover their interface through the panel's staged .pc file.
+_cmake gxde-top-panel-plugins
 
 # top-panel also installs com.deepin.dde.Dock.service with
 # Exec=/usr/bin/dde-dock — a binary that exists in no package (upstream
