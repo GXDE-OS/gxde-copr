@@ -1,0 +1,237 @@
+#!/usr/bin/env sh
+# Copyright (C) 2026 CharOfString <root@charofstring.cc>
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+# -----------------------------------------------------------------------------
+# Push to all configured git remotes and auto-track new branches on first push.
+
+remote_name="$1"
+remote_url="$2"
+
+_log() {
+  level="$1"
+  color="$2"
+  fd="$3"
+  component="$4"
+  shift 4
+
+  use_color=0
+  if [ -z "${NO_COLOR:-}" ]; then
+    if [ "${FORCE_COLOR:-0}" = "1" ] || { [ "$fd" = "1" ] && [ -t 1 ]; } || { [ "$fd" = "2" ] && [ -t 2 ]; }; then
+      use_color=1
+    fi
+  fi
+
+  if [ "$use_color" = "1" ]; then
+    if [ "$level" = "OK" ]; then
+      tag=$(printf ' \033[%sm%s\033[0m ' "$color" "$level")
+    else
+      tag=$(printf '\033[%sm%s\033[0m' "$color" "$level")
+    fi
+  else
+    if [ "$level" = "OK" ]; then
+      tag=" OK "
+    else
+      tag="$level"
+    fi
+  fi
+
+  if [ "$fd" = "2" ]; then
+    printf '[%s] %s: %s\n' "$tag" "$component" "$*" >&2
+  else
+    printf '[%s] %s: %s\n' "$tag" "$component" "$*"
+  fi
+}
+
+log_info()  { _log "INFO"  "1;34" 1 "$@"; }
+log_ok()    { _log "OK"    "1;32" 1 "$@"; }
+log_warn()  { _log "WARN"  "1;33" 2 "$@"; }
+log_error() { _log "ERROR" "1;31" 2 "$@"; }
+
+# Detect whether the invoking `git push` command explicitly specified a remote
+# (either as a positional <repository> argument or via --repo).
+has_explicit_remote() {
+  pid=$$
+  depth=0
+  while [ "$depth" -lt 12 ] && [ -n "$pid" ] && [ "$pid" -gt 1 ]; do
+    if [ -r "/proc/$pid/cmdline" ]; then
+      rc=0
+      tr '\0' '\n' < "/proc/$pid/cmdline" | awk '
+        BEGIN { state = "argv0"; expect_val = 0; end_of_opts = 0; found = 0; explicit = 0 }
+        {
+          arg = $0
+          if (state == "argv0") {
+            sub(/^.*\//, "", arg)
+            if (arg == "git") {
+              state = "git_global"
+            } else if (arg == "git-push") {
+              found = 1
+              state = "push_args"
+            } else {
+              exit 2
+            }
+            next
+          }
+          if (state == "git_global") {
+            if (expect_val) { expect_val = 0; next }
+            if (arg == "-C" || arg == "-c" || arg == "--git-dir" || arg == "--work-tree" || arg == "--namespace" || arg == "--config-env" || arg == "--super-prefix") {
+              expect_val = 1
+            } else if (substr(arg, 1, 1) == "-") {
+              # global flag without separate value
+            } else if (arg == "push") {
+              found = 1
+              state = "push_args"
+            } else {
+              exit 2
+            }
+            next
+          }
+          if (state == "push_args") {
+            if (expect_val) { expect_val = 0; next }
+            if (end_of_opts) {
+              if (arg != "") { explicit = 1; exit 0 }
+              next
+            }
+            if (arg == "--") {
+              end_of_opts = 1
+            } else if (arg == "--repo" || index(arg, "--repo=") == 1) {
+              explicit = 1
+              exit 0
+            } else if (arg ~ /^-[vqdnfu46]*o$/ || arg == "--push-option" || arg == "--receive-pack" || arg == "--exec" || arg == "--recurse-submodules") {
+              expect_val = 1
+            } else if (substr(arg, 1, 1) == "-") {
+              # push flag without separate value
+            } else if (arg != "") {
+              explicit = 1
+              exit 0
+            }
+          }
+        }
+        END {
+          if (!found) exit 2
+          exit(explicit ? 0 : 1)
+        }
+      ' || rc=$?
+      if [ "$rc" -eq 0 ]; then
+        return 0
+      elif [ "$rc" -eq 1 ]; then
+        return 1
+      fi
+    fi
+
+    ppid=$(awk '/^PPid:/ { print $2; exit }' "/proc/$pid/status" 2>/dev/null || true)
+    if [ -z "$ppid" ] || [ "$ppid" = "$pid" ]; then
+      break
+    fi
+    pid="$ppid"
+    depth=$((depth + 1))
+  done
+
+  return 1
+}
+
+log_info PrePush "Starting to read ref updates for remote '${remote_name}'..."
+
+if [ "$(git config --bool --get push.autoSetupRemote 2>/dev/null || true)" != "true" ]; then
+  log_info PrePush "Enabling 'push.autoSetupRemote' for this repository..."
+  git config push.autoSetupRemote true
+  log_ok PrePush "Enabled 'push.autoSetupRemote = true'"
+fi
+
+current_branch=$(git symbolic-ref --short -q HEAD 2>/dev/null || true)
+refspecs=""
+newline='
+'
+
+while IFS=' ' read -r local_ref local_oid remote_ref remote_oid; do
+  [ -z "$local_ref" ] && continue
+
+  # If pushing the current branch for the first time without an upstream,
+  # configure upstream tracking (covers explicit `git push <remote> <branch>`
+  # in addition to `push.autoSetupRemote = true` for bare `git push`).
+  if [ -n "$current_branch" ] && [ "$local_ref" = "refs/heads/$current_branch" ]; then
+    if ! git rev-parse --abbrev-ref --symbolic-full-name "@{u}" >/dev/null 2>&1; then
+      if git remote | grep -Fxq "$remote_name"; then
+        log_info PrePush "Starting to configure upstream tracking for '${current_branch}'..."
+        git config "branch.$current_branch.remote" "$remote_name"
+        git config "branch.$current_branch.merge" "$remote_ref"
+        log_ok PrePush "Tracking '${current_branch}' -> '${remote_name}/${remote_ref#refs/heads/}'"
+      fi
+    fi
+  fi
+
+  case "$local_oid" in
+    *[!0]*)
+      force_prefix=""
+      case "$remote_oid" in
+        *[!0]*)
+          if git cat-file -e "${remote_oid}^{commit}" 2>/dev/null; then
+            if ! git merge-base --is-ancestor "$remote_oid" "$local_oid" 2>/dev/null; then
+              force_prefix="+"
+            fi
+          fi
+          ;;
+      esac
+      refspecs="${refspecs}${force_prefix}${local_ref}:${remote_ref}${newline}"
+      ;;
+    *)
+      refspecs="${refspecs}:${remote_ref}${newline}"
+      ;;
+  esac
+done
+
+if [ -z "$refspecs" ]; then
+  log_info PrePush "No ref updates to synchronize"
+  exit 0
+fi
+
+if has_explicit_remote; then
+  log_info PrePush "Explicit remote '${remote_name}' specified; skipping secondary remotes"
+  exit 0
+fi
+
+old_ifs=$IFS
+IFS=$newline
+set -f
+# shellcheck disable=SC2086
+set -- $refspecs
+set +f
+IFS=$old_ifs
+
+failed=0
+for remote in $(git remote); do
+  if [ "$remote" = "$remote_name" ]; then
+    continue
+  fi
+
+  push_url=$(git remote get-url --push "$remote" 2>/dev/null || true)
+  if [ -n "$remote_url" ] && [ "$push_url" = "$remote_url" ]; then
+    continue
+  fi
+
+  log_info PrePush "Starting to push refs to remote '${remote}'..."
+  if ! HUSKY=0 git push --no-verify "$remote" "$@"; then
+    log_error PrePush "Failed to push refs to remote '${remote}'"
+    failed=1
+  else
+    log_ok PrePush "Synced refs to remote '${remote}'"
+  fi
+done
+
+if [ "$failed" -eq 0 ]; then
+  log_ok PrePush "Finished synchronizing all secondary remotes"
+fi
+
+exit "$failed"

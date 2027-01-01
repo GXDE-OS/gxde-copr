@@ -1,0 +1,121 @@
+#!/usr/bin/env sh
+# Copyright (C) 2026 CharOfString <root@charofstring.cc>
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+# -----------------------------------------------------------------------------
+# Force-push (with lease) the current branch to all configured git remotes.
+# Registered as `git fpa` by setup.sh. Extra options are passed to `git push`,
+# e.g. `git fpa --dry-run`.
+
+set -eu
+
+_log() {
+  level="$1"
+  color="$2"
+  fd="$3"
+  component="$4"
+  shift 4
+
+  use_color=0
+  if [ -z "${NO_COLOR:-}" ]; then
+    if [ "${FORCE_COLOR:-0}" = "1" ] || { [ "$fd" = "1" ] && [ -t 1 ]; } || { [ "$fd" = "2" ] && [ -t 2 ]; }; then
+      use_color=1
+    fi
+  fi
+
+  if [ "$use_color" = "1" ]; then
+    if [ "$level" = "OK" ]; then
+      tag=$(printf ' \033[%sm%s\033[0m ' "$color" "$level")
+    else
+      tag=$(printf '\033[%sm%s\033[0m' "$color" "$level")
+    fi
+  else
+    if [ "$level" = "OK" ]; then
+      tag=" OK "
+    else
+      tag="$level"
+    fi
+  fi
+
+  if [ "$fd" = "2" ]; then
+    printf '[%s] %s: %s\n' "$tag" "$component" "$*" >&2
+  else
+    printf '[%s] %s: %s\n' "$tag" "$component" "$*"
+  fi
+}
+
+log_info()  { _log "INFO"  "1;34" 1 "$@"; }
+log_ok()    { _log "OK"    "1;32" 1 "$@"; }
+log_warn()  { _log "WARN"  "1;33" 2 "$@"; }
+log_error() { _log "ERROR" "1;31" 2 "$@"; }
+
+for arg in "$@"; do
+  case "$arg" in
+    -*) ;;
+    *)
+      log_error ForcePushAll "Unexpected argument '${arg}': only 'git push' options are accepted"
+      exit 2
+      ;;
+  esac
+done
+
+if ! branch=$(git symbolic-ref --short -q HEAD); then
+  log_error ForcePushAll "HEAD is detached; check out a branch first"
+  exit 1
+fi
+
+remotes=$(git remote)
+if [ -z "$remotes" ]; then
+  log_error ForcePushAll "No git remotes configured"
+  exit 1
+fi
+
+# Keep an existing upstream; otherwise track 'origin', or the first remote.
+track_remote=""
+if ! git config --get "branch.${branch}.merge" >/dev/null; then
+  if printf '%s\n' "$remotes" | grep -Fxq origin; then
+    track_remote="origin"
+  else
+    track_remote=$(printf '%s\n' "$remotes" | head -n 1)
+  fi
+fi
+
+# The pre-push hook is bypassed on purpose: it syncs secondary remotes with a
+# plain force, which would defeat the lease. Do not fetch here either, since
+# refreshing the remote-tracking refs would make the lease always succeed.
+failed=""
+for remote in $remotes; do
+  set_upstream=""
+  if [ "$remote" = "$track_remote" ]; then
+    set_upstream="--set-upstream"
+  fi
+
+  log_info ForcePushAll "Force-pushing '${branch}' to remote '${remote}' (with lease)..."
+  # shellcheck disable=SC2086
+  if HUSKY=0 git push --no-verify --force-with-lease $set_upstream "$@" \
+    "$remote" "refs/heads/${branch}:refs/heads/${branch}"; then
+    log_ok ForcePushAll "Pushed '${branch}' to remote '${remote}'"
+  else
+    log_error ForcePushAll "Failed to push '${branch}' to remote '${remote}'"
+    failed="${failed} ${remote}"
+  fi
+done
+
+if [ -n "$failed" ]; then
+  log_error ForcePushAll "Failed remotes:${failed}"
+  exit 1
+fi
+
+log_ok ForcePushAll "Finished pushing '${branch}' to all remotes"
