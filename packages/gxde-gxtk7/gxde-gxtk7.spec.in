@@ -15,6 +15,7 @@ ExclusiveArch:  x86_64 aarch64
 BuildRequires:  gcc-c++ cmake ninja-build python3
 BuildRequires:  qt6-qtbase-devel qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtbase-private-devel
+BuildRequires:  qt6-qttools-devel qt6-linguist
 BuildRequires:  gxde-bernese-devel >= 1.0.3.gxde1
 Requires:       gxde-bernese >= 1.0.3.gxde1
 Provides:       gxtk7 = %{version}-%{release}

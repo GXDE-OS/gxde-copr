@@ -1,14 +1,25 @@
 # GXDE Fedora 打包交接
 
-新会话从仓库根目录的 [AGENTS.md](../AGENTS.md) 和 [GXDE Copr skill](../.agents/skills/gxde-copr/SKILL.md) 开始。Codex 可以用 `$gxde-copr` 调用。其他 Agent 可直接读取这三份文档。接到新任务后，先核对工作区、分支、最新提交和相关 COPR 构建，避免重复提交还在排队或已经发布的版本。
+新会话先读仓库的 [维护规则](../GEMINI.md) 和 [GXDE Copr skill](../skill/gxde-copr-update-skill/SKILL.md)。Agent 可直接读取这些文件。接到新任务后，先核对工作区、分支、最新提交和相关 COPR 构建，避免重复提交还在排队或已经发布的版本。
 
 ## 当前交接
 
-- **任务**。已将「每个任务结束前更新交接」写入 [AGENTS.md](../AGENTS.md)。换 Agent 或运行环境后，仍可从仓库里的记录继续工作。
+- **任务**。从 `main` 基线 `a8962fa` 和上一轮未提交改动继续滚动更新。按各包组规则复查 125 条上游锁定记录以及 AI 包发布资产，并对照两个架构的 COPR 元数据。上一轮锁定的 134 个包与架构组合均已发布。本轮只有 GXTK7 出现适用新标签 `0.1.6-1`。
+- **已发布**。`gxde-gxtk7-0.1.6.1-1` 已在 Fedora 45 x86_64 和 aarch64 构建成功。源码锁定到 `860ebd5eff3c`，复用已有 Qt LinguistTools 依赖，无新增补丁。 [构建 11635590](https://copr.fedorainfracloud.org/coprs/charofstring/gxde-gxtk7/build/11635590/)
+- **验证**。83 项单测通过。两架构 RPM 均导出 `GXModeTabBar` 和 `GXTabbedWindow`。Fedora 45 测试机离屏验证了新分页窗口能创建两个标签并切换到第二页。干净的 DNF 安装预演选中新版，未拉入开发包或编译工具链。
+- **工作区与后续**。本轮更新 GXTK7 源码锁和版本测试，保留上一轮未提交变更。本轮未提交或推送，发布无待办。
+
+## 上一轮 GXTK7 与 Dock Neo 发布
+
+- **任务**。在 `main`（基线 `a8962fa`）上滚动更新 Fedora 45 的 x86_64 和 aarch64。按各包的上游选择规则检查 125 条锁定记录，并核对 AI 包发布资产。符合更新条件的是 GXTK7 `0.1.5-1` 和 Dock Neo `1.0.6-gxde2`。
+- **已发布**。GXTK7 `0.1.5.1-2`、Dock Neo `1.0.6.gxde2-1` 和提高 Dock Neo 依赖下限的元包 `gxde-core-6.1.35-4` 均在两个架构构建成功。GXTK7 首轮 `11635540` 缺少 Qt LinguistTools，重试时补齐 RPM 构建依赖。本轮无新增源码补丁。 [GXTK7 11635543](https://copr.fedorainfracloud.org/coprs/charofstring/gxde-gxtk7/build/11635543/) · [Dock Neo 11635544](https://copr.fedorainfracloud.org/coprs/charofstring/gxde-core/build/11635544/) · [元包 11635551](https://copr.fedorainfracloud.org/coprs/charofstring/gxde-core/build/11635551/)
+- **验证**。83 项本地单测通过。已核对两架构 RPM 及依赖，Fedora 45 干净安装预演选中全部三个新版，未引入开发包或编译工具链。x86_64 测试机的 Dock 和 GXTK7 插件通过动态链接检查，未做图形会话交互验证。
+- **工作区与后续**。本轮打包和文档改动留在工作区，未提交或推送。已按仓库现有目录修正维护规则、skill 和交接说明的相互链接。发布无待办。上一批 Arch 差异补齐已进入 Git 历史，见 `b6f25b1`。
+
+## 上一批 Arch 差异补齐
 - **最近的打包结果**。Fedora 45 的 x86_64 和 aarch64 已发布 11 个新增运行包。Deepin Home 纳入 `gxde-extra-1-4`。Liferaft、Fcitx5 Deepin 主题、Gettext 工具、AI Core 与 AI See 可单装。DTK Multimedia、OCR、表格识别及 Qt5/Qt6 图像库的开发文件已拆分。Core 的屏保 RPM 已接入 Fedora XScreenSaver 模块。 [Extra 构建列表](https://copr.fedorainfracloud.org/coprs/charofstring/gxde-extra/builds/) · [屏保构建 11635261](https://copr.fedorainfracloud.org/coprs/charofstring/gxde-core/build/11635261/)
 - **关键构建**。Extra 元包 `11635281`、AI See `11635274`、DTK Multimedia `11635294`、Qt5 图像库 `11635308`、Qt6 图像库 `11635309`。已核对两架构 RPM。Fedora 测试机干净安装预演覆盖 11 个新包，未引入开发包或编译工具链。83 项本地单测通过。
 - **用户决定**。Fedora 停止提供 `gxde-wlcom` 和 `gxde-wlcom-client`，会话继续使用 FlakeWM。源码补丁和打包调整见 [Core 补丁记录](../packages/gxde-core/PATCHES.md)与 [Extra 补丁记录](../packages/gxde-extra/PATCHES.md)。
-- **工作区与后续**。`main` 基于 `7963d8e`。补包改动、交接稿和 skill 均留在工作区，未提交。上述发布的构建已完成。本轮交接规则更新已完成，审阅由维护者进行。
 
 ## 包组与入口
 
@@ -28,7 +39,7 @@
 - **会话边界**。Fedora GXDE 会话使用 Wayland 上的 FlakeWM。维护者已停止提供旧版 wlroots 上的 `gxde-wlcom` 和 `gxde-wlcom-client`。GXDE 专用自启动限定在 GXDE/Deepin。Infra 的 [Plasma 环境脚本](../packages/gxde-infra/gxde-plasma-environment.sh)装在 `/etc/xdg/plasma-workspace/env/10-gxde-theme.sh`。当 Plasma 启动环境已经是 `deepin`，或变量为空且用户级 systemd 仍留着 `deepin` 时，它为当前 Plasma 启动导出 `kde`。如果切回 Plasma 又被 GXDE 样式覆盖，检查这个脚本是否装入当前 RPM，再对照 Plasma 进程环境和 `systemctl --user show-environment`。
 - **运行依赖**。遇到桌面安装带上 gcc、cmake 或 `-devel`，用干净的 DNF 安装预演捕捉交易，再逐项追踪已发布 RPM 的 Requires 和文件归属。已有开发环境的已安装包会影响所看到的结果。
 
-## 上一次已推送的打包基线
+## Mail 发布记录
 
 此处是以打包提交 `7963d8e` 为基准的交接快照。后续版本以实时锁文件和 COPR 为准。
 

@@ -1,7 +1,7 @@
 # GXDE Copr 仓库说明
 
 - 先确认当前分支、工作区和用户本轮的范围。保留已有改动。用户要求先审核时，交付工作区文件供审核。
-- 处理 GXDE 的 Fedora 打包、升级、构建或发布时，读取 [GXDE Copr skill](.agents/skills/gxde-copr/SKILL.md)。接手已有工作时，先看 [Agent 交接说明](docs/AGENT_HANDOFF.md)，再用当前锁文件、Git 和 COPR 核对状态。
+- 处理 GXDE 的 Fedora 打包、升级、构建或发布时，读取 [GXDE Copr skill](skill/gxde-copr-update-skill/SKILL.md)。接手已有工作时，先看 [Agent 交接说明](docs/AGENT_HANDOFF.md)，再用当前锁文件、Git 和 COPR 核对状态。
 - 版本、来源及包归属以当前 `packages/`、`scripts/` 和上游为准。[手动更新文档](docs/MANUAL_UPDATE.zh.md)中的具体版本和构建号是历史示例。
 - 维护者暂时关闭了 GitHub Actions，以免占用 runner。发布任务走手动 COPR。只有用户要求变更 CI 时才调整工作流状态。
 - 用户要求报告所有补丁。查看对应包组的 `PATCHES.md`，记录新增、变更和移除的补丁，以及会改变产物或运行行为的打包调整。汇报时写清对应上游版本、原因和验证结果。

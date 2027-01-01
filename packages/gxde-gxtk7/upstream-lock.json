@@ -8,11 +8,11 @@
     "sha256": "8b7131716a645cff6cb89cd9bc8c8100a924bafe97505b35a7374a45f72493aa"
   },
   "gxde-gxtk7": {
-    "tag": "0.1.4-7",
-    "version": "0.1.4.7",
-    "release": 3,
-    "commit": "4b478f3983613974fc60b6e1d842857b7237a5ee",
-    "url": "https://codeload.github.com/GXDE-OS/GXTK7/tar.gz/4b478f3983613974fc60b6e1d842857b7237a5ee",
-    "sha256": "84f858e0e537619056707935d490a205a60ad316357d2a99dc377745f30f40db"
+    "tag": "0.1.6-1",
+    "version": "0.1.6.1",
+    "release": 1,
+    "commit": "860ebd5eff3c36c8d97cdc8e1bfecce13de4dc62",
+    "url": "https://codeload.github.com/GXDE-OS/GXTK7/tar.gz/860ebd5eff3c36c8d97cdc8e1bfecce13de4dc62",
+    "sha256": "d097428f803a1586574233a36c620af54f5e7673511d06ef6083bede0284a53c"
   }
 }
