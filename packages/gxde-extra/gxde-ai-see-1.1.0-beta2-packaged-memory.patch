@@ -1,0 +1,25 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -340,6 +340,14 @@
+     "${CMAKE_CURRENT_SOURCE_DIR}/bin/memory_management/src/*"
+     "${CMAKE_CURRENT_SOURCE_DIR}/bin/memory_management/launcher/*"
+     "${CMAKE_CURRENT_SOURCE_DIR}/bin/memory_management/licenses/*")
++set(GXDE_PACKAGED_MEMORY_DIR "" CACHE PATH "Verified upstream memory image for distribution builds")
++if(GXDE_PACKAGED_MEMORY_DIR)
++    if(NOT EXISTS "${GXDE_PACKAGED_MEMORY_DIR}/bin/gxde-ai-mem-mgr")
++        message(FATAL_ERROR "The packaged GXDE memory image is missing its executable")
++    endif()
++    file(COPY "${GXDE_PACKAGED_MEMORY_DIR}/" DESTINATION "${MEMORY_IMAGE}")
++    add_custom_target(gxde-memory)
++else()
+ add_custom_command(OUTPUT "${MEMORY_STAMP}"
+     BYPRODUCTS "${MEMORY_IMAGE}/bin/gxde-ai-mem-mgr" "${CMAKE_CURRENT_BINARY_DIR}/gxde-ai-mem-mgr"
+     COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/scripts/build-memory.py"
+@@ -354,6 +362,7 @@
+     COMMENT "Building and testing the required Java memory package"
+     VERBATIM)
+ add_custom_target(gxde-memory ALL DEPENDS "${MEMORY_STAMP}")
++endif()
+ add_executable(gxde-ai-see-memorymanagertest tests/memorymanager.cpp src/chat/memorymanager.cpp src/chat/memorycontext.cpp)
+ target_include_directories(gxde-ai-see-memorymanagertest PRIVATE src)
+ target_link_libraries(gxde-ai-see-memorymanagertest PRIVATE Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Quick Qt6::Qml)

@@ -6,6 +6,7 @@ import json
 import re
 import shutil
 import subprocess
+import tempfile
 import urllib.request
 from pathlib import Path
 
@@ -56,7 +57,9 @@ def download(url, path, expected=None):
     if path.exists() and expected and hashlib.sha256(path.read_bytes()).hexdigest() == expected:
         return expected
     request = urllib.request.Request(url, headers={"User-Agent": "gxde-copr"})
-    temporary = path.with_suffix(path.suffix + ".part")
+    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.",
+                                     suffix=".part", delete=False) as out:
+        temporary = Path(out.name)
     try:
         with urllib.request.urlopen(request, timeout=120) as response, temporary.open("wb") as out:
             shutil.copyfileobj(response, out)

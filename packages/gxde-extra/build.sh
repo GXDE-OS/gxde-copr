@@ -37,8 +37,25 @@ if [[ $name == gxde-ocr ]]; then
     # Bundled OpenCV and ncnn use Fedora's lib64 GNUInstallDirs default.
     sed -i 's#build/install/lib/#build/install/lib64/#g' upstream/src/CMakeLists.txt
 fi
+if [[ $name == libimageeditor || $name == libimageeditor6 ]]; then
+    # Keep Fedora's flags and avoid overriding shared-library PIC with PIE under LTO.
+    sed -i -E -e 's/set\((CMAKE_C(X{2})?_FLAGS) "-fPIC"\)/set(\1 "${\1} -fPIC")/' \
+        -e 's/ -fPIE / /g' \
+        upstream/CMakeLists.txt upstream/libimageviewer/libimageviewer.cmake \
+        upstream/libimagevisualresult/libimagevisualresult.cmake
+fi
 
 case "$name" in
+    gxde-ai-core)
+        tar -xf "$5" -C "$stage" usr
+        ;;
+    fcitx5-theme-deepin)
+        install -d "$stage/usr/share/fcitx5/themes"
+        cp -a upstream/{deepin-dark,deepin-light} "$stage/usr/share/fcitx5/themes/"
+        ;;
+    gxde-deepin-gettext-tools)
+        make -C upstream PREFIX=/usr DESTDIR="$stage" install
+        ;;
     gxde-downloader-neo)
         cp -a upstream/src/. "$stage/"
         ;;
@@ -72,6 +89,36 @@ case "$name" in
                     -DBUILD_TESTING=OFF "-DVERSION=$tag" "-DAPP_VERSION=$tag"
                     "-DQt6_LRELEASE_EXECUTABLE=$PWD/toolbin/lrelease")
         case "$name" in
+            gxde-ai-see)
+                tar -xf "$5" usr/lib/gxde-ai-see/memory
+                install -d "$PWD/npm-cache"
+                tar -xf "$6" -C "$PWD/npm-cache"
+                export npm_config_cache="$PWD/npm-cache" npm_config_offline=true
+                cmake_opts+=("-DGXDE_PACKAGED_MEMORY_DIR=$PWD/usr/lib/gxde-ai-see/memory"
+                             -DCMAKE_SKIP_INSTALL_RPATH=ON -DCMAKE_INSTALL_LIBEXECDIR=/usr/libexec)
+                ;;
+            dtkmultimedia)
+                install -d "$PWD/pkgconfig"
+                cat > "$PWD/pkgconfig/opencv_mobile.pc" <<EOF
+Name: opencv_mobile
+Description: Compatibility name for Fedora OpenCV
+Version: $(pkg-config --modversion opencv4)
+Requires: opencv4
+EOF
+                export PKG_CONFIG_PATH="$PWD/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+                cmake_opts+=(-DBUILD_DOCS=OFF -DBUILD_EXAMPLES=OFF
+                             -DDTK_ENABLE_TABLERECOGNIZER=ON -DCMAKE_SKIP_INSTALL_RPATH=ON)
+                ;;
+            libimageeditor)
+                cmake_opts+=(-DCMAKE_DISABLE_FIND_PACKAGE_Qt6=ON
+                             -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5)
+                ;;
+            libimageeditor6)
+                cmake_opts+=(-DCMAKE_POSITION_INDEPENDENT_CODE=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5)
+                ;;
+            deepin-home)
+                cmake_opts+=(-DCMAKE_INSTALL_SYSCONFDIR=/etc -DCMAKE_SKIP_INSTALL_RPATH=ON)
+                ;;
             gxde-clone) cmake_opts+=(-DDISABLE_DFM_PLUGIN=YES) ;;
             gxde-mail)
                 (cd upstream && sh lib/make-mailsync "$PWD/../mailsync-build" "$jobs")
@@ -90,6 +137,19 @@ case "$name" in
             cmake_opts+=("-DCOMPRESSOR_PLUGIN_PATH=$libdir/deepin-compressor/plugins")
         fi
         cmake_source=upstream
+        if [[ $name == libimageeditor6 ]]; then
+            # The Qt 6 filters already belong to libimagevisualresult6.
+            mkdir -p cmake-source
+            cat > cmake-source/CMakeLists.txt <<'CMAKE'
+cmake_minimum_required(VERSION 3.16)
+project(gxde-imageviewer6-wrapper LANGUAGES C CXX)
+include_directories("${CMAKE_CURRENT_SOURCE_DIR}/../upstream")
+add_subdirectory("../upstream/libimageviewer" libimageviewer)
+CMAKE
+            # Enter the upstream Qt 6 recipe directly to avoid its unconditional Qt 5 build.
+            printf 'include(libimageviewer-qt6.cmake)\n' > upstream/libimageviewer/CMakeLists.txt
+            cmake_source=cmake-source
+        fi
         if [[ $name == libimagevisualresult6 ]]; then
             # The upstream subdirectory is not a standalone CMake project.
             mkdir -p cmake-source
@@ -103,6 +163,10 @@ CMAKE
         cmake -S "$cmake_source" -B build -G Ninja "${cmake_opts[@]}"
         cmake --build build --parallel "$jobs"
         DESTDIR="$stage" cmake --install build
+        if [[ $name == deepin-home ]]; then
+            rm -rf "$stage$libdir/libQtDeepinHomeAPI.a" "$stage$libdir/cmake/QtDeepinHomeAPI" \
+                "$stage/etc/skel"
+        fi
         if [[ $name == gio-qt6 ]]; then
             rm -f "$stage$libdir"/libgio-qt.so* "$stage$libdir/pkgconfig/gio-qt.pc"
         fi

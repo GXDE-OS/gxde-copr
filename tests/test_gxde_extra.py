@@ -15,7 +15,7 @@ class ExtraSourceTests(unittest.TestCase):
     def test_manifest_and_lock_cover_applications_and_helpers(self):
         manifest = json.loads((ROOT / 'packages/gxde-extra/manifest.json').read_text())
         lock = json.loads((ROOT / 'packages/gxde-extra/upstream-lock.json').read_text())
-        self.assertEqual(28, len(manifest))
+        self.assertEqual(37, len(manifest))
         self.assertEqual(25, sum(bool(item['aur']) for item in manifest.values()))
         self.assertEqual(set(manifest), set(lock))
         self.assertEqual('copy', manifest['gxde-downloader-neo']['build'])
@@ -27,9 +27,11 @@ class ExtraSourceTests(unittest.TestCase):
         requires = {line.split(':', 1)[1].strip() for line in spec.splitlines()
                     if line.startswith('Requires:')}
         expected = {name for name, item in extra.MANIFEST.items() if item['aur']}
-        self.assertEqual(expected | {'gxde-mail'}, requires)
+        self.assertEqual(expected | {'deepin-home', 'gxde-mail'}, requires)
         self.assertNotIn('gio-qt6', requires)
         self.assertNotIn('libimagevisualresult6', requires)
+        self.assertNotIn('dtkmultimedia', requires)
+        self.assertNotIn('gxde-ai-see', requires)
 
     def test_released_tag_move_is_rejected(self):
         previous = {'tag': '1.2.3', 'commit': 'a' * 40, 'version': '1.2.3',

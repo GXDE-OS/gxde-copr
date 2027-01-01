@@ -1,4 +1,79 @@
 {
+  "gxde-ai-core": {
+    "repo": "GXDE-OS/gxde-ai-core",
+    "upstream": "gxde-ai-core",
+    "aur": null,
+    "summary": "GXDE AI backend and Hachimi command-line client",
+    "license": "Apache-2.0",
+    "build": "release-payload",
+    "manual_assets": true
+  },
+  "gxde-ai-see": {
+    "repo": "GXDE-OS/gxde-ai-see",
+    "upstream": "gxde-ai-see",
+    "aur": null,
+    "summary": "GXDE desktop AI assistant and drag-and-drop hub",
+    "license": "GPL-3.0-or-later",
+    "build": "cmake",
+    "manual_assets": true
+  },
+  "deepin-home": {
+    "repo": "GXDE-OS/deepin-home",
+    "upstream": "deepin-home",
+    "aur": null,
+    "include_in_meta": true,
+    "summary": "Deepin forum and feedback client",
+    "license": "LGPL-3.0-or-later AND CC-BY-4.0 AND CC0-1.0",
+    "build": "cmake"
+  },
+  "deepin-liferaft": {
+    "repo": "GXDE-OS/deepin-liferaft",
+    "upstream": "deepin-liferaft",
+    "aur": null,
+    "summary": "GXDE memory pressure recovery dialog",
+    "license": "GPL-3.0-or-later",
+    "build": "cmake"
+  },
+  "fcitx5-theme-deepin": {
+    "repo": "GXDE-OS/fcitx5-theme-deepin",
+    "upstream": "fcitx5-theme-deepin",
+    "aur": null,
+    "summary": "Deepin light and dark themes for Fcitx 5",
+    "license": "CC-BY-SA-4.0",
+    "build": "copy"
+  },
+  "gxde-deepin-gettext-tools": {
+    "repo": "GXDE-OS/deepin-gettext-tools",
+    "upstream": "deepin-gettext-tools",
+    "aur": null,
+    "summary": "Gettext and Qt translation conversion helpers for GXDE",
+    "license": "GPL-2.0-or-later",
+    "build": "copy"
+  },
+  "dtkmultimedia": {
+    "repo": "GXDE-OS/dtkmultimedia",
+    "upstream": "dtkmultimedia",
+    "aur": null,
+    "summary": "DTK6 multimedia and multimedia widgets libraries",
+    "license": "LGPL-3.0-or-later",
+    "build": "cmake"
+  },
+  "libimageeditor": {
+    "repo": "GXDE-OS/image-editor",
+    "upstream": "image-editor",
+    "aur": null,
+    "summary": "Qt 5 image viewer and visual effect libraries for GXDE",
+    "license": "GPL-3.0-or-later AND LGPL-3.0-or-later AND libtiff AND CC-BY-4.0 AND CC0-1.0",
+    "build": "cmake"
+  },
+  "libimageeditor6": {
+    "repo": "GXDE-OS/image-editor",
+    "upstream": "image-editor",
+    "aur": null,
+    "summary": "Qt 6 image viewer library for GXDE",
+    "license": "GPL-3.0-or-later AND LGPL-3.0-or-later AND libtiff AND CC-BY-4.0 AND CC0-1.0",
+    "build": "cmake"
+  },
   "dde-clipboard": {
     "repo": "GXDE-OS/gxde-clipboard",
     "upstream": "gxde-clipboard",

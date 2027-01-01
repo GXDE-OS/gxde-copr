@@ -402,7 +402,7 @@
     },
     "gxde-screensaver": {
       "version": "6.5.12.1",
-      "release": 2,
+      "release": 3,
       "commits": {
         "deepin-screensaver": "a2b8e8c787a1196a915881b31a60e82d6fda0618",
         "gxde-time-screensaver": "1b53f0b159727eb46c338af92c10f2ef8c26a5b6"

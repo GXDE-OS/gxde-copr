@@ -7,6 +7,38 @@
     "url": "https://codeload.github.com/GXDE-OS/gxde-clipboard/tar.gz/61c6dfdc65fd7ae7d97c3efc1747190cab4f2de8",
     "sha256": "7a45d10b349178bb214036837b4cb82ee67c8e585921f3d0f42ae8cbdaedd6bf"
   },
+  "deepin-home": {
+    "version": "1.6.6.gxde2",
+    "release": 1,
+    "tag": "1.6.6-gxde2",
+    "commit": "741ba0f35456b762364e82a5ec8f185b5908e081",
+    "url": "https://codeload.github.com/GXDE-OS/deepin-home/tar.gz/741ba0f35456b762364e82a5ec8f185b5908e081",
+    "sha256": "243f5f5283056691e3eff1188865f7a5a9070839180a557472a9d9b8597ac800"
+  },
+  "deepin-liferaft": {
+    "version": "0.1.0.gxde2",
+    "release": 1,
+    "tag": "0.1.0gxde2",
+    "commit": "cf264f4a02098e28b2c736bf0ab4fdb860a52a0d",
+    "url": "https://codeload.github.com/GXDE-OS/deepin-liferaft/tar.gz/cf264f4a02098e28b2c736bf0ab4fdb860a52a0d",
+    "sha256": "89ab5029893031a6c9eeab531dba962781a528b0a49429475fd978b3c77d53ee"
+  },
+  "dtkmultimedia": {
+    "version": "6.0.5.2",
+    "release": 3,
+    "tag": "6.0.5-arch2",
+    "commit": "7a89f5dab835a07af3c232e1903772357d393f60",
+    "url": "https://codeload.github.com/GXDE-OS/dtkmultimedia/tar.gz/7a89f5dab835a07af3c232e1903772357d393f60",
+    "sha256": "f87482065a849d0855bb2b0f479420e799f090c8805ef9a237727d40e6c30b97"
+  },
+  "fcitx5-theme-deepin": {
+    "version": "1.1.1",
+    "release": 1,
+    "tag": "1.1-1",
+    "commit": "e33e53660e78fef7923108556e6aa2504509a764",
+    "url": "https://codeload.github.com/GXDE-OS/fcitx5-theme-deepin/tar.gz/e33e53660e78fef7923108556e6aa2504509a764",
+    "sha256": "244bb7c1873c1e60d4481ac0465854e189346575348b6f6948beec4b6f38f499"
+  },
   "gio-qt6": {
     "version": "0.0.16",
     "release": 2,
@@ -14,6 +46,42 @@
     "commit": "f4661fae505962e63a181573d195cfb4ff510eb1",
     "url": "https://codeload.github.com/linuxdeepin/gio-qt/tar.gz/f4661fae505962e63a181573d195cfb4ff510eb1",
     "sha256": "5c705df881b686fd5ffd2810ed4f08b9615999f320e2a1b187235851a020f513"
+  },
+  "gxde-ai-core": {
+    "version": "1.0.3~beta3",
+    "release": 1,
+    "tag": "1.0.3-beta3",
+    "commit": "c4a57448eeb265f9d78389194e8d2cbaccde017e",
+    "url": "https://codeload.github.com/GXDE-OS/gxde-ai-core/tar.gz/c4a57448eeb265f9d78389194e8d2cbaccde017e",
+    "sha256": "e3ff6065500d1d40ed3ede9751aaaeba65b87c6a493fad09294972a52f2a9d75",
+    "assets": {
+      "aarch64": {
+        "sha256": "761d0d051feef729bad32358a64ef60edd29c64a367e469afc6e5ca4ba20497f",
+        "url": "https://github.com/GXDE-OS/gxde-ai-core/releases/download/1.0.3-beta3/gxde-ai-core-1.0.3-3-aarch64.pkg.tar.xz"
+      },
+      "x86_64": {
+        "sha256": "ab381ec358f42a43b35be19c38c228e3ee6b4588824396e36c51f3a7e962b9da",
+        "url": "https://github.com/GXDE-OS/gxde-ai-core/releases/download/1.0.3-beta3/gxde-ai-core-1.0.3-3-x86_64.pkg.tar.zst"
+      }
+    }
+  },
+  "gxde-ai-see": {
+    "version": "1.1.0~beta2",
+    "release": 1,
+    "tag": "1.1.0-beta2",
+    "commit": "6b72bc897a7a051f94571ca5b316c19d747efb9f",
+    "url": "https://codeload.github.com/GXDE-OS/gxde-ai-see/tar.gz/6b72bc897a7a051f94571ca5b316c19d747efb9f",
+    "sha256": "9f589887f9739b26a9981c794e2482dda30592d47171b89ab202276fe168f4bc",
+    "assets": {
+      "aarch64": {
+        "sha256": "16743a81a2cfd741c95d9c966c7e35ded7c53ce2aa38238ff697fe53e1764f3d",
+        "url": "https://github.com/GXDE-OS/gxde-ai-see/releases/download/1.1.0-beta2/gxde-ai-see-1.1.0-2-aarch64.pkg.tar.xz"
+      },
+      "x86_64": {
+        "sha256": "9544d603bc1cf57effa033d4f0c85054928e60aa4015cb6dd531956dabe2d0f8",
+        "url": "https://github.com/GXDE-OS/gxde-ai-see/releases/download/1.1.0-beta2/gxde-ai-see-1.1.0-2-x86_64.pkg.tar.zst"
+      }
+    }
   },
   "gxde-boot-maker": {
     "version": "3.0.0",
@@ -54,6 +122,14 @@
     "commit": "d24d3cc6f42c91b35919080b10651fb25c4ee098",
     "url": "https://codeload.github.com/GXDE-OS/deepin-clone/tar.gz/d24d3cc6f42c91b35919080b10651fb25c4ee098",
     "sha256": "82cc7715e499dc5d70a9900884ae98c897672c7c0b51d58a7e9b53ecb3edafb8"
+  },
+  "gxde-deepin-gettext-tools": {
+    "version": "1.0.11.1",
+    "release": 1,
+    "tag": "1.0.11-arch1",
+    "commit": "f6483cf3ca3aea7ba961a799a363d62a06ba43da",
+    "url": "https://codeload.github.com/GXDE-OS/deepin-gettext-tools/tar.gz/f6483cf3ca3aea7ba961a799a363d62a06ba43da",
+    "sha256": "76a0888cd91729c5d6ef225521f67298d6e2360c05cf40490387bbdcf9a1a466"
   },
   "gxde-dict": {
     "version": "2.0.1",
@@ -206,6 +282,22 @@
     "commit": "e4b47654be847bb72e334a395103c4a0c3d45d47",
     "url": "https://codeload.github.com/GXDE-OS/gxde-voice-recorder/tar.gz/e4b47654be847bb72e334a395103c4a0c3d45d47",
     "sha256": "063f6a4cac791980225e8a8892ed5c5399c3c579011c96bb12aa9a1dd5147e06"
+  },
+  "libimageeditor": {
+    "version": "6.5.1",
+    "release": 5,
+    "tag": "6.5.1",
+    "commit": "2a16eff32a43885348e34cc8d9b81e9120270d30",
+    "url": "https://codeload.github.com/GXDE-OS/image-editor/tar.gz/2a16eff32a43885348e34cc8d9b81e9120270d30",
+    "sha256": "47d39fc03ef9f4ab467b5acca3ce878ea12689df1487f26d77afefd69c1f6d19"
+  },
+  "libimageeditor6": {
+    "version": "6.5.1",
+    "release": 4,
+    "tag": "6.5.1",
+    "commit": "2a16eff32a43885348e34cc8d9b81e9120270d30",
+    "url": "https://codeload.github.com/GXDE-OS/image-editor/tar.gz/2a16eff32a43885348e34cc8d9b81e9120270d30",
+    "sha256": "47d39fc03ef9f4ab467b5acca3ce878ea12689df1487f26d77afefd69c1f6d19"
   },
   "libimagevisualresult6": {
     "version": "6.5.2",

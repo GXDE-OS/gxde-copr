@@ -2,6 +2,12 @@
 
 当前新增源码补丁：**0 项**。
 
+## Fedora 的 XScreenSaver 模块
+
+`gxde-screensaver` 以 GXDE 上游 Debian 安装脚本中的模块清单为准。在构建阶段校验 Fedora 的 `xscreensaver-extras` 和 `xscreensaver-gl-extras` 提供的文件，再将模块链接到 `/usr/libexec/xscreensaver/`。模块和素材由现有屏保 RPM 一起发布，并提供 `deepin-screensaver-xscreensaver-data` 兼容名称。无需修改上游源码。
+
+Fedora 的 GXDE 会话使用 FlakeWM。旧版 wlroots 上的 `gxde-wlcom` 与 `gxde-wlcom-client` 已退出 Fedora 的打包范围。
+
 ## Dock Neo
 
 - `gxde-core` 改为安装 `gxde-dock-neo`，锁定 `1.0.5-gxde3`。RPM 保留上游的

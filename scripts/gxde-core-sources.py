@@ -437,9 +437,11 @@ GROUPS = {
                        'screensaver (Qt5).',
         'br': BASE + QT5 + QT6 + DTK + X11 + [
             'gsettings-qt-devel gsettings-qt6-devel qt6-qtmultimedia-devel',
+            'xscreensaver-extras xscreensaver-gl-extras',
         ],
         'devel': False, 'tools': (), 'debug_package': True,
-        'requires': [], 'provides': [], 'conflicts': ['deepin-screensaver'],
+        'requires': ['xscreensaver-extras xscreensaver-gl-extras'],
+        'provides': ['deepin-screensaver-xscreensaver-data'], 'conflicts': ['deepin-screensaver'],
         'scriptlets': '',
     },
     'gxde-compressor': {

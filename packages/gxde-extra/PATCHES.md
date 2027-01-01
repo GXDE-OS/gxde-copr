@@ -1,6 +1,16 @@
 # gxde-extra 源码修改登记
 
-不使用 tag 之后的 Git 提交。当前有三项源码补丁：
+源码按选定的上游发布标签锁定。
+
+## 补齐 Arch 二进制仓库组件
+
+- **DTK Multimedia / OCR / Table Recognizer** 使用 GXDE 标签 `6.0.5-arch2`。Arch 在标签之后的四笔提交只调整 `arch/PKGBUILD`，源码相同。Fedora 使用 Arch 也采用的 `opencv_mobile` pkg-config 兼容名，指向系统 OpenCV，并链接 Fedora ONNX Runtime。源码补丁 `dtkmultimedia-6.0.5-arch2-ncnn-extractor.patch` 移除新版 ncnn 已删除的 per-extractor Vulkan API 调用，沿用网络实例上的设备配置。RPM 将三个运行库和各自的开发文件拆开。补丁 `dtkmultimedia-6.0.5-arch2-mpv-soname.patch` 让 Fedora 使用系统 libmpv 的 SONAME 2，并显式声明播放器和相机用动态加载取得的运行依赖。若上游兼容当前 ncnn 和 libmpv ABI，复查并移除对应补丁。
+- **Image Editor** 锁定 GXDE 标签 `6.5.1`。Qt5 RPM 使用上游 Qt5 配方。Qt6 RPM 直接调用上游 viewer 子目录的 Qt6 配方并补上其源码包含路径，现有 `libimagevisualresult6` 继续提供 Qt6 滤镜，避免重复安装相同 SONAME。两个包均保留 Fedora 的调试和加固编译参数，移除共享库代码中的 `-fPIE`，避免它在 Fedora LTO 下覆盖 `-fPIC`。构建后拆开发文件。
+- **GXDE AI Core** 锁定官方 `1.0.3-beta3`，封装该发布的两架构 Node SEA 产物，不二次 strip。**GXDE AI See** 锁定官方 `1.1.0-beta2`，GUI 和 Wayland 客户端在 Fedora 原生重编，避免复用与 Fedora Qt 私有 ABI 不兼容的 Arch GUI。源码补丁 `gxde-ai-see-1.1.0-beta2-packaged-memory.patch` 允许从同标签校验过的发布产物导入 Java AOT 内存组件，默认路径仍由上游 Gradle 构建。Node Web UI 依赖准备时按 lockfile 下载，COPR 构建使用离线缓存。更新任一 AI 包时同时核对源码标签和两份发布资产的 SHA256；资产在锁文件中手动更新。
+- **Deepin Home** 延续 Arch 丢弃内部静态 API 的做法，并移除向 `/etc/skel/Desktop` 全局写入快捷方式的安装项，保留应用菜单入口和按需 D-Bus 服务。
+- **Liferaft、Fcitx5 主题和 Gettext 工具** 使用锁定的 GXDE 上游标签。Liferaft 保留 GXDE K9 的会话监控任务。主题与翻译工具作为独立可选包发布。
+
+## 既有源码补丁
 
 - `gxde-music` 4.0.2：`gxde-music-4.0.2-add-missing-ui-theme-token.patch`
   补入上游提交 `e88aaac3` 引用、但没有加入仓库的

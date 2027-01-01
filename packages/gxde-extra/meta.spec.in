@@ -2,7 +2,7 @@
 # Bump Release when the application set in manifest.json changes.
 Name:           gxde-extra
 Version:        1
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        GXDE optional applications metapackage
 License:        MIT
 BuildArch:      noarch
@@ -25,6 +25,9 @@ install -D -m 0644 %{SOURCE0} %{buildroot}%{_docdir}/%{name}/README
 %doc %{_docdir}/%{name}/README
 
 %changelog
+* Thu Dec 31 2026 CharOfString <root@charofstring.cc> - 1-4
+- Add Deepin Home to the optional desktop applications
+
 * Thu Dec 31 2026 CharOfString <root@charofstring.cc> - 1-3
 - Add GXDE Mail to the optional desktop applications
 

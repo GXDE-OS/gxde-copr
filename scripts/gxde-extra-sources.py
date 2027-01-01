@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import tarfile
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -92,11 +93,26 @@ EXTRA_BUILDREQS = {
 }
 
 PACKAGE_PATCHES = {
+    ('dtkmultimedia', '6.0.5-arch2'): ['dtkmultimedia-6.0.5-arch2-ncnn-extractor.patch',
+                                    'dtkmultimedia-6.0.5-arch2-mpv-soname.patch'],
+    ('gxde-ai-see', '1.1.0-beta2'): ['gxde-ai-see-1.1.0-beta2-packaged-memory.patch'],
     ('gxde-calculator', '6.6.2'): ['gxde-calculator-6.6.2-settings-header.patch'],
     ('gxde-music', '4.0.2'): ['gxde-music-4.0.2-add-missing-ui-theme-token.patch'],
     ('gxde-screen-recorder', '7.0.3-gxde4'): ['gxde-screen-recorder-7.0.3-gxde4-painter-path.patch'],
 }
 
+LICENSE_FILES = {
+    'deepin-home': 'LICENSE LICENSES/',
+    'deepin-liferaft': 'LICENSE',
+    'fcitx5-theme-deepin': 'LICENSE',
+    'gxde-deepin-gettext-tools': 'LICENSE LICENSES/',
+    'gxde-mail': 'COPYING NOTICE LICENSES/',
+    'gxde-ai-core': 'LICENSE NOTICE',
+    'gxde-ai-see': 'LICENSE',
+    'dtkmultimedia': 'LICENSES/',
+    'libimageeditor': 'LICENSE.txt LICENSES/',
+    'libimageeditor6': 'LICENSE.txt LICENSES/',
+}
 
 def load_script(name):
     spec = importlib.util.spec_from_file_location(name, Path(__file__).with_name(name + '.py'))
@@ -110,6 +126,11 @@ sources = load_script('dtk5-sources')
 
 
 def resolve_one(name, meta, previous):
+    if meta.get('manual_assets'):
+        if not previous or set(previous.get('assets', {})) != {'x86_64', 'aarch64'}:
+            raise ValueError(f'{name}: pin the release and both published architecture assets first')
+        print(f'{name}: preserving manually pinned release {previous["tag"]}', flush=True)
+        return name, previous
     repo = meta['repo']
     refs = subprocess.check_output(
         ['git', 'ls-remote', '--tags', f'https://github.com/{repo}.git'],
@@ -145,6 +166,24 @@ def update(selected):
     path.write_text(json.dumps(dict(sorted(result.items())), indent=2) + '\n')
 
 
+def prepare_web_cache(source, destination):
+    """Populate one lockfile-driven npm cache for both Fedora build architectures."""
+    with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
+        work = Path(temp)
+        with tarfile.open(source) as archive:
+            for filename in ('package.json', 'package-lock.json'):
+                member = next(item for item in archive.getmembers()
+                              if item.name.endswith(f'/src/web_ui/{filename}'))
+                (work / filename).write_bytes(archive.extractfile(member).read())
+        cache = work / 'cache'
+        for cpu in ('x64', 'arm64'):
+            subprocess.run(['npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund',
+                            '--os=linux', f'--cpu={cpu}', f'--cache={cache}'],
+                           cwd=work, check=True, timeout=300)
+        with tarfile.open(destination, 'w:gz') as archive:
+            archive.add(cache / '_cacache', arcname='_cacache')
+
+
 def prepare_one(name, lock):
     meta = MANIFEST[name]
     item = lock[name]
@@ -161,6 +200,27 @@ def prepare_one(name, lock):
         shutil.copyfile(cache, source)
     sources.download(item['url'], source, item['sha256'])
     checks = [f'{item["sha256"]}  {filename}']
+    extra_sources = []
+    build_setup = ''
+    build_args = ''
+    if 'assets' in item:
+        for index, arch in enumerate(('x86_64', 'aarch64'), start=10):
+            asset = item['assets'][arch]
+            asset_name = asset['url'].rsplit('/', 1)[-1]
+            cached_asset = ROOT / 'build/source-cache' / asset_name
+            sources.download(asset['url'], cached_asset, asset['sha256'])
+            shutil.copyfile(cached_asset, output / 'SOURCES' / asset_name)
+            checks.append(f'{asset["sha256"]}  {asset_name}')
+            extra_sources.append(f'Source{index}:       {asset["url"]}')
+        build_setup = ('%ifarch x86_64\nrelease_payload="%{SOURCE10}"\n'
+                       '%else\nrelease_payload="%{SOURCE11}"\n%endif')
+        build_args = ' "$release_payload"'
+    if name == 'gxde-ai-see':
+        npm_cache = output / 'SOURCES/ai-see-npm-cache.tar.gz'
+        prepare_web_cache(source, npm_cache)
+        checks.append(f'{hashlib.sha256(npm_cache.read_bytes()).hexdigest()}  {npm_cache.name}')
+        extra_sources.append(f'Source12:       {npm_cache.name}')
+        build_args += ' "%{SOURCE12}"'
     infra = json.loads((ROOT / 'packages/gxde-infra/upstream-lock.json').read_text())
     tool = infra['components']['deepin-gettext-tools']
     tool_archive = ROOT / 'build/source-cache' / f'deepin-gettext-tools-{tool["commit"]}.tar.gz'
@@ -172,8 +232,9 @@ def prepare_one(name, lock):
             content = tar.extractfile(member_name).read()
             (output / 'SOURCES' / output_name).write_bytes(content)
             checks.append(f'{hashlib.sha256(content).hexdigest()}  {output_name}')
-    sdk_package = name in ('gio-qt6', 'gxde-font-manager', 'gxde-log-viewer',
-                           'gxde-music', 'gxde-reader', 'libimagevisualresult6')
+    sdk_package = name in ('dtkmultimedia', 'gio-qt6', 'gxde-font-manager',
+                           'gxde-log-viewer', 'gxde-music', 'gxde-reader',
+                           'libimageeditor', 'libimageeditor6', 'libimagevisualresult6')
     splitter = core.PACKAGE if sdk_package else PACKAGE
     shutil.copyfile(PACKAGE / 'build.sh', output / 'SOURCES/build.sh')
     shutil.copyfile(splitter / 'split-files.py', output / 'SOURCES/split-files.py')
@@ -190,11 +251,23 @@ def prepare_one(name, lock):
                      'Requires:       %{name}%{?_isa} = %{version}-%{release}\n'
                      '\n%description devel\n'
                      'Headers, pkg-config metadata and linker files for %{name}.\n')
+    component_packages = ''
+    component_files = ''
+    split_args = ' %{_libdir}' if sdk_package else ''
+    if name == 'dtkmultimedia':
+        component_packages, component_files = (PACKAGE / 'dtkmultimedia.spec.inc').read_text().split(
+            '\n%files', maxsplit=1)
+        component_files = '\n%files' + component_files
+        shutil.copyfile(PACKAGE / 'split-dtkmultimedia.py',
+                        output / 'SOURCES/split-dtkmultimedia.py')
     values = {'@NAME@': name, '@VERSION@': item['version'], '@RELEASE@': str(item['release']),
               '@TAG@': item['tag'], '@COMMIT@': commit, '@REPO@': meta['repo'],
               '@UPSTREAM@': meta['upstream'], '@SUMMARY@': meta['summary'],
               '@LICENSE@': meta['license'],
               '@SOURCE@': f'Source0:        {item["url"]}#/{filename}',
+              '@EXTRA_SOURCES@': '\n'.join(extra_sources),
+              '@BUILD_SETUP@': build_setup,
+              '@BUILD_ARGS@': build_args,
               '@PATCHES@': '\n'.join(f'Patch{index}:         {patch}'
                                      for index, patch in enumerate(patches)),
               '@PREP_PATCHES@': ('pushd upstream\n' +
@@ -204,13 +277,21 @@ def prepare_one(name, lock):
               '@BUILDREQS@': build_requires(name, meta),
               '@REQUIRES@': runtime_requires(name, meta),
               '@PROVIDES@': provides(name, meta),
-              '@DEVEL_PACKAGE@': devel_package if sdk_package else '',
-              '@SPLIT_ARGS@': ' %{_libdir}' if sdk_package else '',
-              '@DEVEL_FILES@': '\n%files devel -f devel.files' if sdk_package else '',
-              '@LICENSE_FILES@': '%license upstream/COPYING upstream/NOTICE upstream/LICENSES/'
-                                if name == 'gxde-mail' else '',
-              '@DEBUG@': '%global debug_package %{nil}' if meta['build'] in ('copy', 'make') or
-                         name == 'libimagevisualresult6' else '',
+              '@DEVEL_PACKAGE@': (devel_package if sdk_package else '') + component_packages,
+              '@COMPONENT_SOURCE@': ('Source106:      split-dtkmultimedia.py'
+                                     if name == 'dtkmultimedia' else ''),
+              '@SPLIT_FILES@': (f'python3 %{{SOURCE106}} %{{buildroot}}{split_args} %{{SOURCE102}}'
+                                if name == 'dtkmultimedia' else
+                                f'python3 %{{SOURCE102}} %{{buildroot}}{split_args}'),
+              '@DEVEL_FILES@': ('\n%files devel -f devel.files' if sdk_package else '')
+                               + component_files,
+              '@LICENSE_FILES@': ('%license ' + ' '.join(f'upstream/{path}' for path in
+                                                       LICENSE_FILES[name].split())
+                                  if name in LICENSE_FILES else ''),
+              '@DEBUG@': ('%global debug_package %{nil}\n%global __brp_strip %{nil}'
+                          if meta['build'] == 'release-payload' else
+                          '%global debug_package %{nil}' if meta['build'] in ('copy', 'make') or
+                          name == 'libimagevisualresult6' else ''),
               '@ARCH@': 'BuildArch:      noarch' if meta['build'] in ('copy', 'make') else
                        'ExclusiveArch:  x86_64 aarch64'}
     for key, value in values.items():
@@ -237,6 +318,17 @@ def prepare_meta():
 
 
 def build_requires(name, meta):
+    if name == 'gxde-deepin-gettext-tools':
+        return 'BuildRequires:  make python3 perl-XML-LibXML perl-Config-Tiny'
+    if name == 'gxde-ai-core':
+        return 'BuildRequires:  python3 tar xz zstd'
+    if name == 'gxde-ai-see':
+        return ('BuildRequires:  gcc gcc-c++ cmake ninja-build python3 npm tar xz zstd\n'
+                'BuildRequires:  pkgconf-pkg-config qt6-qtbase-private-devel qt6-qtwayland-devel\n'
+                'BuildRequires:  qt6-qtdeclarative-devel qt6-qtwebengine-devel qt6-qtwebchannel-devel\n'
+                'BuildRequires:  qt6-qtsvg-devel qt6-qttools-devel qt6-linguist\n'
+                'BuildRequires:  gxde-dtk2-qt6-devel gxde-dtk6-devel gxde-bernese-devel\n'
+                'BuildRequires:  layer-shell-qt-devel libicu-devel libxcb-devel wayland-devel')
     if meta['build'] == 'copy':
         return 'BuildRequires:  python3'
     if meta['build'] == 'make':
@@ -249,6 +341,29 @@ def build_requires(name, meta):
                 'BuildRequires:  qt5-qtbase-devel qt6-qtbase-devel glibmm2.4-devel')
     if name == 'libimagevisualresult6':
         return 'BuildRequires:  gcc-c++ cmake ninja-build'
+    if name in ('libimageeditor', 'libimageeditor6'):
+        qt = 'qt5' if name == 'libimageeditor' else 'qt6'
+        dtk = ('gxde-dtk5-devel gxde-dtk5-widget-devel' if qt == 'qt5'
+               else 'gxde-dtk6-devel gxde-file-manager-devel')
+        return ('BuildRequires:  gcc-c++ cmake ninja-build pkgconf-pkg-config\n'
+                f'BuildRequires:  {qt}-qtbase-devel {qt}-qtsvg-devel {qt}-qttools-devel {qt}-linguist\n'
+                f'BuildRequires:  {dtk} libtiff-devel libmediainfo-devel glib2-devel '
+                'ffmpegthumbnailer-devel')
+    if name == 'dtkmultimedia':
+        return ('BuildRequires:  gcc-c++ cmake ninja-build pkgconf-pkg-config\n'
+                'BuildRequires:  qt6-qtbase-private-devel qt6-qttools-devel qt6-linguist\n'
+                'BuildRequires:  qt6-qtmultimedia-devel gxde-dtk6-devel glib2-devel\n'
+                'BuildRequires:  pkgconfig(libavcodec) pkgconfig(libavformat) pkgconfig(libavutil)\n'
+                'BuildRequires:  ffmpegthumbnailer-devel mpv-devel\n'
+                'BuildRequires:  gstreamer1-plugins-base-devel portaudio-devel libusb1-devel\n'
+                'BuildRequires:  libv4l-devel systemd-devel libXtst-devel libglvnd-devel\n'
+                'BuildRequires:  ncnn-devel >= 20250916\n'
+                'BuildRequires:  opencv-devel onnxruntime-devel zlib-devel')
+    if name in ('deepin-home', 'deepin-liferaft'):
+        reqs = ['gcc-c++ cmake ninja-build gxde-dtk6-devel qt6-qtbase-devel qt6-qttools-devel qt6-linguist']
+        if name == 'deepin-home':
+            reqs.append('qt6-qtdeclarative-devel openssl-devel')
+        return '\n'.join('BuildRequires:  ' + part for part in reqs)
     if name == 'gxde-mail':
         return '\n'.join('BuildRequires:  ' + part for part in (
             'gcc gcc-c++ libstdc++-static cmake make ninja-build pkgconf-pkg-config',
@@ -290,6 +405,28 @@ def build_requires(name, meta):
 
 
 def runtime_requires(name, meta):
+    if name == 'gxde-deepin-gettext-tools':
+        return 'Requires:       gettext python3 perl-XML-LibXML perl-Config-Tiny'
+    if name == 'gxde-ai-core':
+        return 'Requires:       libsecret\nRecommends:     git-core poppler-utils'
+    if name == 'gxde-ai-see':
+        return ('Requires:       gxde-gxtk7 qt6-qtwebengine\n'
+                'Recommends:     gxde-ai-core')
+    if name == 'libimageeditor6':
+        return 'Requires:       libimagevisualresult6'
+    if name == 'dtkmultimedia':
+        return ('Requires:       libmpv.so.2()(64bit) ffmpegthumbnailer-libs\n'
+                'Requires:       gstreamer1-plugins-base portaudio libv4l libusb1\n'
+                'Requires:       libavdevice.so.63()(64bit) libswresample.so.7()(64bit) '
+                'libswscale.so.10()(64bit)')
+    if name == 'libimageeditor':
+        return ''
+    if name == 'deepin-home':
+        return 'Requires:       inxi qt6-qt5compat'
+    if name == 'deepin-liferaft':
+        return 'Requires:       gxde-infra'
+    if name == 'fcitx5-theme-deepin':
+        return 'Requires:       fcitx5'
     if name == 'gxde-mail':
         return ('Requires:       gxde-gxtk7 qt6-qtdeclarative qt6-qtwebengine libtidy\n'
                 'Requires:       gnome-keyring gnome-online-accounts gnome-online-accounts-gtk\n'
@@ -318,6 +455,7 @@ def runtime_requires(name, meta):
 
 def provides(name, meta):
     aliases = {'dde-clipboard': 'deepin-clipboard', 'gxde-calculator': 'deepin-calculator',
+               'gxde-deepin-gettext-tools': 'deepin-gettext-tools',
                'gxde-calendar': 'dde-calendar', 'gxde-camera': 'deepin-camera',
                'gxde-clone': 'deepin-clone', 'gxde-font-manager': 'gxde-font-installer',
                'gxde-log-viewer': 'deepin-log-viewer', 'gxde-ocr': 'deepin-ocr',

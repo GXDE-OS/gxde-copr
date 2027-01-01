@@ -11,12 +11,14 @@ Summary:        @SUMMARY@
 License:        @LICENSE@
 URL:            https://github.com/@REPO@
 @SOURCE@
+@EXTRA_SOURCES@
 Source100:      sources.sha256
 Source101:      build.sh
 Source102:      split-files.py
 Source103:      upstream-lock.json
 Source104:      deepin-policy-ts-convert
 Source105:      deepin-desktop-ts-convert
+@COMPONENT_SOURCE@
 @PATCHES@
 @ARCH@
 @BUILDREQS@
@@ -38,12 +40,13 @@ cp %{SOURCE105} deepin-desktop-ts-convert
 
 %build
 %set_build_flags
-bash %{SOURCE101} "%{name}" "%{source_tag}" "%{_libdir}" "%{_smp_build_ncpus}"
+@BUILD_SETUP@
+bash %{SOURCE101} "%{name}" "%{source_tag}" "%{_libdir}" "%{_smp_build_ncpus}"@BUILD_ARGS@
 
 %install
 cp -a stage/. %{buildroot}/
 find %{buildroot} -type f -name '*.la' -delete
-python3 %{SOURCE102} %{buildroot}@SPLIT_ARGS@
+@SPLIT_FILES@
 
 %files -f runtime.files
 %doc upstream-lock.json
