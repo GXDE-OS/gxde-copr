@@ -43,16 +43,16 @@
       "sha256": "ec9a71a736a318e5b7f3bdf96b56341d5e927dc2b80968d9acba4d5ce5f05f36"
     },
     "gxde-network-utils-qt6": {
-      "tag": "6.0.1-arch1",
-      "commit": "2d3ecd17b03e32db8013edc0d93139cb1ec3ac94",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-network-utils-qt6/tar.gz/2d3ecd17b03e32db8013edc0d93139cb1ec3ac94",
-      "sha256": "bf1cfa9fa06c3972c1652b0ed6ecdf4d9a3ac67c1a1ee3538bf964e386e61228"
+      "tag": "6.0.3",
+      "commit": "7a4a36402f8d4620cb9bf6ce8180af751e7904d9",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-network-utils-qt6/tar.gz/7a4a36402f8d4620cb9bf6ce8180af751e7904d9",
+      "sha256": "827df4853472ba2044ae7b19fba9520a7de84f2c6c9aefa861718854df974ac0"
     },
     "deepin-daemon": {
-      "tag": "4.0.29",
-      "commit": "c371c59359ed8933f014864729c952469acbdc03",
-      "url": "https://codeload.github.com/GXDE-OS/deepin-daemon/tar.gz/c371c59359ed8933f014864729c952469acbdc03",
-      "sha256": "003388c28979b44437592ebad760fb792e6d0e48fa49f9be9d6d8ceae3206747"
+      "tag": "4.0.30",
+      "commit": "2aed0e6f53dac58a8cc894bb0ada0a91fdbd5fed",
+      "url": "https://codeload.github.com/GXDE-OS/deepin-daemon/tar.gz/2aed0e6f53dac58a8cc894bb0ada0a91fdbd5fed",
+      "sha256": "e60e45d3fe2b8a6a2d0029361a8d002d37a9e378b1b317c606093ca9f1e77d16"
     },
     "gxde-daemon": {
       "tag": "1.3.26",
@@ -61,10 +61,10 @@
       "sha256": "afb82fb1551f4226211319c3bdb185fecfe267c4eff43f8a0a8aedfba29ba341"
     },
     "startgxde": {
-      "tag": "4.0.24",
-      "commit": "9f197acaaccbb886a94de629ae6f2e88b1dd80b4",
-      "url": "https://codeload.github.com/GXDE-OS/startgxde/tar.gz/9f197acaaccbb886a94de629ae6f2e88b1dd80b4",
-      "sha256": "cae6be87cc10415693753962860a8f29e8f98225e45cbfdab9a5d716ab136c21"
+      "tag": "4.0.26",
+      "commit": "643e6cfaee0003fe91ff97ca7b9597a4797879ff",
+      "url": "https://codeload.github.com/GXDE-OS/startgxde/tar.gz/643e6cfaee0003fe91ff97ca7b9597a4797879ff",
+      "sha256": "d3c87fa1eedf397781c0aaf98331e7410bc1f6d1424a95c53546fef7ecd42534"
     },
     "deepin-menu": {
       "tag": "6.0.1-arch1",
@@ -104,10 +104,10 @@
       "sha256": "3fb98b4d1ca59cf0187fed59327aae3f779408d54a611c9b88d64dfe74c62610"
     },
     "gxde-polkit-agent": {
-      "tag": "1.0.3",
-      "commit": "8118c174de9eb8a08e7e3173612df3f8aa1a6601",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-polkit-agent/tar.gz/8118c174de9eb8a08e7e3173612df3f8aa1a6601",
-      "sha256": "8d2344576df861a8fc50a2c16b7bf0950e1c5102613df337f12aa1ed530bd6fd"
+      "tag": "1.0.5",
+      "commit": "43fe5e18594b2ad995b65224996f4d809a6c2059",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-polkit-agent/tar.gz/43fe5e18594b2ad995b65224996f4d809a6c2059",
+      "sha256": "abdfd160a8f0e0632f45325fe876fa70db3b330589dfb70e4a5231e717c4bd6e"
     },
     "dpa-ext-gnomekeyring": {
       "tag": "0.1.1-arch1",
@@ -116,10 +116,16 @@
       "sha256": "88325c9a19ec09d604c96fcdb2bee4f10dbed440de9a034159c685185b260d4a"
     },
     "gxde-dock": {
-      "tag": "6.0.54",
-      "commit": "fddcbca48505d126e54f84128a557adde20ffd9f",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-dock/tar.gz/fddcbca48505d126e54f84128a557adde20ffd9f",
-      "sha256": "facd99d2b9c6afb859a47fcaad7b7e842962b50ae23c653d1f102f80280348fb"
+      "tag": "6.0.55",
+      "commit": "88aca9ed09adf9908e098fa630b8c4d9395d02fe",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-dock/tar.gz/88aca9ed09adf9908e098fa630b8c4d9395d02fe",
+      "sha256": "c71019ad778d953719a62dfa33b2098b5b2b3f6394f68b1c28a9e1fc7a7bb7af"
+    },
+    "gxde-dock-neo": {
+      "tag": "1.0.6-gxde4",
+      "commit": "a0fcd08ed74602d8fd0a842e01983b2645f2bdbb",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-dock-neo/tar.gz/a0fcd08ed74602d8fd0a842e01983b2645f2bdbb",
+      "sha256": "428e6345d89453d339d789177f7e643b9986cf9dab70e7c869b2613ad06c8fa7"
     },
     "gxde-top-panel": {
       "tag": "2.0.5",
@@ -135,10 +141,10 @@
       "sha256": "bc9e6fbb87434a313ff393334d70abe28ae62e9e975a3f22c840bee4c4449ad0"
     },
     "gxde-control-center": {
-      "tag": "6.1.35",
-      "commit": "17fe8fd2d6109732ea906512689e73c2e763c621",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-control-center/tar.gz/17fe8fd2d6109732ea906512689e73c2e763c621",
-      "sha256": "b462cc62f0c165fbac3ebbd6034a7798ba9a9895fc5526a48c9c1628cfa2c2b1"
+      "tag": "6.1.36",
+      "commit": "476ad228fdd20b11cb0fae89257fd55024578fc6",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-control-center/tar.gz/476ad228fdd20b11cb0fae89257fd55024578fc6",
+      "sha256": "65891e9102ad575532a81a5f4f7b7972d533841db78647ed7e9e20d553f7379b"
     },
     "gxde-wallpaper-chooser": {
       "tag": "0.2.16",
@@ -153,10 +159,10 @@
       "sha256": "9977d4a8cf5c5c3d0c8fa6a7084be6342612a49b56a9f6cf8347ee2dc9102952"
     },
     "gxde-session-ui": {
-      "tag": "5.2.0",
-      "commit": "0014105d3ce2345829526e66178cb428b5f6b291",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-session-ui/tar.gz/0014105d3ce2345829526e66178cb428b5f6b291",
-      "sha256": "ef9a0a214f6fb314980022b256c8e7efc3a07a53fe62662d38da9d8c202bf415"
+      "tag": "5.2.1",
+      "commit": "5b59bd930bdc53e31343a890933a5a48295f7205",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-session-ui/tar.gz/5b59bd930bdc53e31343a890933a5a48295f7205",
+      "sha256": "691306fb047f554493c78164b875cb4ddd90e392add86dbb1bfad384d7c62a5f"
     },
     "gxde-lock": {
       "tag": "2.0.0-gxde10",
@@ -165,11 +171,11 @@
       "sha256": "157d23015c82605f7bbc1218696921c780fbbe9e3bfea1aeb7c5cdc0e40f34c0"
     },
     "gxde-file-manager": {
-      "tag": "6.4.48",
-      "commit": "7f9ddb8cfcf95ecef56a5d641e5b733c2a261578",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-file-manager/tar.gz/7f9ddb8cfcf95ecef56a5d641e5b733c2a261578",
+      "tag": "6.4.49",
+      "commit": "9bdeb1d6d7dd3bbaf15dfea611016793bcaf0db8",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-file-manager/tar.gz/9bdeb1d6d7dd3bbaf15dfea611016793bcaf0db8",
       "branch": "char/qt6_migration",
-      "sha256": "a1cf8e6486112d3248e07e079216032932a5ead700ad3e953d4bd1d94d4f67d3"
+      "sha256": "f4cf4dc7d3aef652d631e6022c8fe010fd6e5030e14d0c9089cedb00b5153189"
     },
     "gxde-file-manager-integration": {
       "tag": "0.2.2-arch1",
@@ -274,12 +280,6 @@
       "commit": "726202016553e2e1681404eba4c4266ec0598802",
       "url": "https://codeload.github.com/GXDE-OS/gxde-requ/tar.gz/726202016553e2e1681404eba4c4266ec0598802",
       "sha256": "7c7efa29c32a02c820623f07511e4e99eeea30f02d2051bc3d1ffcc27e180779"
-    },
-    "gxde-dock-neo": {
-      "tag": "1.0.6-gxde2",
-      "commit": "6573d3e107ae1c620ad2240a02f4ad8a9bda9644",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-dock-neo/tar.gz/6573d3e107ae1c620ad2240a02f4ad8a9bda9644",
-      "sha256": "524e1aff5395df35e59fc2916bb6deaafb21ddc730ca68e9a429e9cb19f83ee4"
     }
   },
   "groups": {
@@ -297,19 +297,19 @@
       }
     },
     "gxde-libs": {
-      "version": "6.0.1.1",
-      "release": 3,
+      "version": "6.0.3",
+      "release": 1,
       "commits": {
-        "gxde-network-utils-qt6": "2d3ecd17b03e32db8013edc0d93139cb1ec3ac94"
+        "gxde-network-utils-qt6": "7a4a36402f8d4620cb9bf6ce8180af751e7904d9"
       }
     },
     "gxde-daemon": {
-      "version": "4.0.29",
+      "version": "4.0.30",
       "release": 2,
       "commits": {
-        "deepin-daemon": "c371c59359ed8933f014864729c952469acbdc03",
+        "deepin-daemon": "2aed0e6f53dac58a8cc894bb0ada0a91fdbd5fed",
         "gxde-daemon": "e05cf6118563928fb888f0c6008b80a4cf019f61",
-        "startgxde": "9f197acaaccbb886a94de629ae6f2e88b1dd80b4",
+        "startgxde": "643e6cfaee0003fe91ff97ca7b9597a4797879ff",
         "deepin-menu": "280f6255ab4699368214610111a24ff0df32deb0",
         "gxde-sni-server": "6b24f3d20b08039f193457e7fd2d271b7cfbf884",
         "gxde-globalmenu-service": "6ca199f6f3a32593a92c323ea65f9064b9855c6b",
@@ -319,18 +319,25 @@
       }
     },
     "gxde-polkit-agent": {
-      "version": "1.0.3",
+      "version": "1.0.5",
       "release": 1,
       "commits": {
-        "gxde-polkit-agent": "8118c174de9eb8a08e7e3173612df3f8aa1a6601",
+        "gxde-polkit-agent": "43fe5e18594b2ad995b65224996f4d809a6c2059",
         "dpa-ext-gnomekeyring": "c14153f2cdfeb083ee44dd32e2b29326a96f9545"
       }
     },
     "gxde-dock": {
-      "version": "6.0.54",
-      "release": 2,
+      "version": "6.0.55",
+      "release": 1,
       "commits": {
-        "gxde-dock": "fddcbca48505d126e54f84128a557adde20ffd9f"
+        "gxde-dock": "88aca9ed09adf9908e098fa630b8c4d9395d02fe"
+      }
+    },
+    "gxde-dock-neo": {
+      "version": "1.0.6.gxde4",
+      "release": 1,
+      "commits": {
+        "gxde-dock-neo": "a0fcd08ed74602d8fd0a842e01983b2645f2bdbb"
       }
     },
     "gxde-top-panel": {
@@ -342,10 +349,10 @@
       }
     },
     "gxde-control-center": {
-      "version": "6.1.35",
+      "version": "6.1.36",
       "release": 1,
       "commits": {
-        "gxde-control-center": "17fe8fd2d6109732ea906512689e73c2e763c621"
+        "gxde-control-center": "476ad228fdd20b11cb0fae89257fd55024578fc6"
       }
     },
     "gxde-wallpaper-chooser": {
@@ -363,10 +370,10 @@
       }
     },
     "gxde-session-ui": {
-      "version": "5.2.0",
-      "release": 2,
+      "version": "5.2.1",
+      "release": 1,
       "commits": {
-        "gxde-session-ui": "0014105d3ce2345829526e66178cb428b5f6b291"
+        "gxde-session-ui": "5b59bd930bdc53e31343a890933a5a48295f7205"
       }
     },
     "gxde-lock": {
@@ -377,10 +384,10 @@
       }
     },
     "gxde-file-manager": {
-      "version": "6.4.48",
+      "version": "6.4.49",
       "release": 1,
       "commits": {
-        "gxde-file-manager": "7f9ddb8cfcf95ecef56a5d641e5b733c2a261578",
+        "gxde-file-manager": "9bdeb1d6d7dd3bbaf15dfea611016793bcaf0db8",
         "gxde-file-manager-integration": "be68918398014ed9b3af1220801159faf9a97d2f",
         "util-dfm": "7c04f21794d182510017b5507ee13acdde126fa8"
       }
@@ -437,16 +444,9 @@
       }
     },
     "gxde-core": {
-      "version": "6.1.35",
-      "release": 4,
+      "version": "6.1.36",
+      "release": 2,
       "commits": {}
-    },
-    "gxde-dock-neo": {
-      "version": "1.0.6.gxde2",
-      "release": 1,
-      "commits": {
-        "gxde-dock-neo": "6573d3e107ae1c620ad2240a02f4ad8a9bda9644"
-      }
     }
   }
 }

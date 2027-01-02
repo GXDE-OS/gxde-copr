@@ -1,12 +1,12 @@
 {
   "version": "2026.12.27",
-  "release": 5,
+  "release": 7,
   "components": {
     "golang-gxde-dev": {
-      "tag": "1.0.6",
-      "commit": "a1f09d503e56d75136b48074735082b15746efa0",
-      "url": "https://codeload.github.com/GXDE-OS/golang-gxde-dev/tar.gz/a1f09d503e56d75136b48074735082b15746efa0",
-      "sha256": "fe94efef8b6ceb49b855f1ba6305474e0684f3426f67cf25d27603bad4a1a40c"
+      "tag": "1.0.7",
+      "commit": "eaeaf8af73c9a3d74d54059f58b6377457eff83e",
+      "url": "https://codeload.github.com/GXDE-OS/golang-gxde-dev/tar.gz/eaeaf8af73c9a3d74d54059f58b6377457eff83e",
+      "sha256": "f839c44dadc222cdff31ceba44a9ee9d76d11b8ff87ed67c3adf9a47b9c5067c"
     },
     "gxde-k9": {
       "tag": "2.0.0-arch1",
@@ -57,10 +57,10 @@
       "sha256": "4a7a684a6bf7384ec425445cbbb12f6bfa19f2ffbfb645f8f108ef2511161e7c"
     },
     "gxde-network-utils-qt6": {
-      "tag": "6.0.1-arch1",
-      "commit": "2d3ecd17b03e32db8013edc0d93139cb1ec3ac94",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-network-utils-qt6/tar.gz/2d3ecd17b03e32db8013edc0d93139cb1ec3ac94",
-      "sha256": "bf1cfa9fa06c3972c1652b0ed6ecdf4d9a3ac67c1a1ee3538bf964e386e61228"
+      "tag": "6.0.3",
+      "commit": "7a4a36402f8d4620cb9bf6ce8180af751e7904d9",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-network-utils-qt6/tar.gz/7a4a36402f8d4620cb9bf6ce8180af751e7904d9",
+      "sha256": "827df4853472ba2044ae7b19fba9520a7de84f2c6c9aefa861718854df974ac0"
     },
     "udisks2-qt6": {
       "tag": "6.0.1-arch1",
@@ -69,10 +69,10 @@
       "sha256": "e4f7e5788302144166753173b3710a9b79a1b1bc70577d68f5ccbb1378bbedca"
     },
     "gxde-movie-reborn": {
-      "tag": "4.0.10",
-      "commit": "67cc84cd9e40b4dd424295027a7641f793246ee1",
-      "url": "https://codeload.github.com/GXDE-OS/gxde-movie-reborn/tar.gz/67cc84cd9e40b4dd424295027a7641f793246ee1",
-      "sha256": "5224c002c41f2217fca1a7efd4bca846ba703034bdc0c44123cb05923bc2c569"
+      "tag": "4.0.11",
+      "commit": "2070e787c4adc4bc279d1d9a139af2cb1dc61770",
+      "url": "https://codeload.github.com/GXDE-OS/gxde-movie-reborn/tar.gz/2070e787c4adc4bc279d1d9a139af2cb1dc61770",
+      "sha256": "e92b892225eedf93e221a110f039510a11a955ed523979cb845d20aaa17f7d25"
     },
     "libdbusmenu-qt6": {
       "tag": "0.9.3+16.04.20160218-arch1",

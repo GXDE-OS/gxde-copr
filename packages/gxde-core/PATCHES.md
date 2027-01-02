@@ -124,3 +124,9 @@ Fedora 的 GXDE 会话使用 FlakeWM。旧版 wlroots 上的 `gxde-wlcom` 与 `g
 - **gxde-wayland-gtk-menu**：通过 RPM `%post`/`%preun` 脚本在 `/etc/gtk-3.0/settings.ini` 的 `gtk-modules` 中添加/移除 `appmenu-gtk-module-wayland`，对应 AUR 的 `.install` 钩子。
 
 若未来必须回补源码修复，先列出组件/tag、补丁内容、原因和移除条件，并向用户报告。
+
+## Fedora PackageKit 更新后端（6.1.36-1）
+
+- 控制中心构建显式传入 `-DDCC_UPDATE_USE_PACKAGEKIT=YES`，启用上游已有的 Fedora 更新后端。
+- 增加构建依赖 `PackageKit-Qt6-devel`，运行依赖 `PackageKit`，确保更新服务可用。
+- 无源码补丁。此前 RPM 漏传开关，导致已有更新代码未编入产物；并非移除 Fedora 更新支持。

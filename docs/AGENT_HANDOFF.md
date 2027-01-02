@@ -4,10 +4,49 @@
 
 ## 当前交接
 
-- **任务**。从 `main` 基线 `a8962fa` 和上一轮未提交改动继续滚动更新。按各包组规则复查 125 条上游锁定记录以及 AI 包发布资产，并对照两个架构的 COPR 元数据。上一轮锁定的 134 个包与架构组合均已发布。本轮只有 GXTK7 出现适用新标签 `0.1.6-1`。
-- **已发布**。`gxde-gxtk7-0.1.6.1-1` 已在 Fedora 45 x86_64 和 aarch64 构建成功。源码锁定到 `860ebd5eff3c`，复用已有 Qt LinguistTools 依赖，无新增补丁。 [构建 11635590](https://copr.fedorainfracloud.org/coprs/charofstring/gxde-gxtk7/build/11635590/)
-- **验证**。83 项单测通过。两架构 RPM 均导出 `GXModeTabBar` 和 `GXTabbedWindow`。Fedora 45 测试机离屏验证了新分页窗口能创建两个标签并切换到第二页。干净的 DNF 安装预演选中新版，未拉入开发包或编译工具链。
-- **工作区与后续**。本轮更新 GXTK7 源码锁和版本测试，保留上一轮未提交变更。本轮未提交或推送，发布无待办。
+<!-- ROUND2_UPDATE_STATUS -->
+- gxde-infra: [11650027](https://copr.fedorainfracloud.org/coprs/charofstring/gxde-infra/build/11650027/) running {"fedora-45-x86_64": "running", "fedora-45-aarch64": "succeeded"}
+- gxde-gxtk7: [11650028](https://copr.fedorainfracloud.org/coprs/charofstring/gxde-gxtk7/build/11650028/) succeeded {"fedora-45-x86_64": "succeeded", "fedora-45-aarch64": "succeeded"}
+<!-- /ROUND2_UPDATE_STATUS -->
+
+- **第二轮全面更新**。用户再次授权全面检查并发布 COPR。当前 `main` 基线 `e0d92ce`，保留上一轮未提交变更。10 个更新脚本全部成功，快照和日志在 `build/full-update-round2/`。
+- **新版本**。Infra `2026.12.27-7`（network-utils 6.0.3、movie 4.0.11）；GXTK7 `0.1.7.1-1`；libs `6.0.3-1`；daemon `4.0.30-2`（startgxde 4.0.26）；Polkit `1.0.5-1`；Dock Neo `1.0.6.gxde4-1`；file-manager `6.4.49-1`；Core `6.1.36-2`。Settings 保持上轮已发布的 PackageKit 配置，其他包无更新。
+- **验证和发布计划**。八个 SRPM 已生成，GXTK7 标签测试期望从 0.1.6-1 更新为 0.1.7-1 后，83 项单测和 diff 检查通过。无新增源码补丁，原有补丁仍适用。先 Infra/GXTK7，再 libs，再四个功能包，最后元包。发布结果见下方动态状态及 `build/full-update-round2/publish-state.json`。需完成实际 RPM、仓库和安装依赖检查。未升级本机、未提交或推送 Git。
+
+## 上一轮全面更新
+
+- **本轮全面更新**。用户授权检查所有包并手动发布 COPR（Fedora 45 x86_64/aarch64）。工作副本现位于 `Desktop/Repository/GXDE/Packaging/gxde-copr`，当前 `main`，基线 `e0d92ce`；保留既有未提交变更。10 个来源更新脚本全部成功，日志和原始锁快照在 `build/full-update-20270101/`。
+- **发布范围**。Infra `2026.12.27-6`（golang-gxde-dev 1.0.7）；daemon `4.0.30-1`（含 startgxde 4.0.25）；经典 Dock `6.0.55-1`；Dock Neo `1.0.6.gxde3-1`；Settings `6.1.36-1`（启用 PackageKit）；session-ui `5.2.1-1`；Core 元包 `6.1.36-1`。其他包无新适用版本，FlakeWM 11640300 不重复提交。本轮无新增源码补丁，既有补丁保留，Settings 是构建参数和依赖适配。
+- **验证与下一步**。七个 SRPM 已生成，83 项单测、shell 语法和 diff 检查通过。`build/full-update-20270101/publish-plan.json` 记录确切 SRPM；`publish-state.json` 记录在途构建。先发布 Infra，成功后发布五个 Core 功能包，最后发布元包。七个包的两个架构均已成功，14 个实际 RPM 与仓库 primary 元数据均已核对，运行依赖无 `-devel`。Settings 两架构的实际 RPM 均链接 PackageKit Qt6 并依赖 PackageKit 服务。无 Git 提交、推送或本机软件升级授权，均未执行。
+
+<!-- FULL_UPDATE_STATUS -->
+- gxde-infra: [11647443](https://copr.fedorainfracloud.org/coprs/charofstring/gxde-infra/build/11647443/) succeeded {"fedora-45-x86_64": "succeeded", "fedora-45-aarch64": "succeeded"}
+- gxde-daemon: [11647661](https://copr.fedorainfracloud.org/coprs/charofstring/gxde-core/build/11647661/) succeeded {"fedora-45-aarch64": "succeeded", "fedora-45-x86_64": "succeeded"}
+- gxde-dock: [11647662](https://copr.fedorainfracloud.org/coprs/charofstring/gxde-core/build/11647662/) succeeded {"fedora-45-aarch64": "succeeded", "fedora-45-x86_64": "succeeded"}
+- gxde-dock-neo: [11647663](https://copr.fedorainfracloud.org/coprs/charofstring/gxde-core/build/11647663/) succeeded {"fedora-45-aarch64": "succeeded", "fedora-45-x86_64": "succeeded"}
+- gxde-control-center: [11647664](https://copr.fedorainfracloud.org/coprs/charofstring/gxde-core/build/11647664/) succeeded {"fedora-45-aarch64": "succeeded", "fedora-45-x86_64": "succeeded"}
+- gxde-session-ui: [11647666](https://copr.fedorainfracloud.org/coprs/charofstring/gxde-core/build/11647666/) succeeded {"fedora-45-aarch64": "succeeded", "fedora-45-x86_64": "succeeded"}
+- gxde-core: [11647740](https://copr.fedorainfracloud.org/coprs/charofstring/gxde-core/build/11647740/) succeeded {"fedora-45-aarch64": "succeeded", "fedora-45-x86_64": "succeeded"}
+<!-- /FULL_UPDATE_STATUS -->
+
+- **全面更新完成**。全部七个包、两个架构成功；没有失败重试。最终状态见 `build/full-update-20270101/publish-state.json`，14 项实际产物检查见 `verification.json`、`verification.log`。83 项单测、shell 语法及 diff 检查通过。
+- **安装解析验证**。通过 `dnf --installroot=/tmp/gxde-full-clean-root --use-host-config --releasever=45 download --resolve --url gxde-core-6.1.36-1.fc45` 在空 RPM 数据库解析 1412 个运行包 URL，确认选中新版 Core、Settings、daemon、Dock Neo 和 Infra，未引入 `-devel`、gcc、cmake 或 ninja 编译工具。仅解析 URL，无系统安装或 RPM 下载。日志 `clean-dnf.log`、结果 `clean-dnf-result.json`。运行支持包 `libgcc` 与 `cmake-filesystem` 不属于编译工具。
+- **验证边界与待办**。COPR 发布无待办。未进行真实桌面切换、Settings 实际更新交易或 aarch64 图形运行验证。此次未升级本机软件，未提交或推送 Git；打包改动留在工作区。
+
+
+## 上一轮 FlakeWM 与桌面诊断
+
+- **任务**。用户授权将新 FlakeWM tag 更新到 COPR。当前分支 `main`，基线 `e0d92ce`；本轮未提交、未推送。
+- **已完成**。`packages/flakewm/upstream-lock.json` 已更新至 `3.1.0-gxde6`（`f5c99a653ce4e557428082957e6e6dfdc3803e8e`），RPM `3.1.0.gxde6-1`。按提交下载并校验 SHA256，确认正式源包包含 Qt5/Qt6 DTK 的 `/usr/lib64` 检测修复。无新增或移除本地源码补丁，上游修复已记录于 `packages/flakewm/PATCHES.md`。
+- **验证与产物**。83 项单测通过，`git diff --check` 通过。已生成 `build/flakewm-rpmbuild/SRPMS/flakewm-3.1.0.gxde6-1.src.rpm`。发布工具下载、解包到忽略目录 `build/publish-tools/`，`rpmbuild` 与 `copr-cli --help` 已验证可运行，不安装系统软件。运行 COPR CLI 需设置 `PYTHONPATH="$PWD/build/publish-tools/root/usr/lib/python3.15/site-packages:$PWD/build/publish-tools/root/usr/lib64/python3.15/site-packages"`，命令为 `build/publish-tools/root/usr/bin/copr-cli`。
+- **已发布**。用户完成 Fedora 登录后已按授权保存本机 COPR 配置（权限 0600，认证用户 `charofstring`）；未生成新 token。[构建 11640300](https://copr.fedorainfracloud.org/coprs/charofstring/flakewm/build/11640300/) 在 Fedora 45 x86_64/aarch64 均成功，两个仓库的 primary 元数据均已确认包含 `flakewm-3.1.0.gxde6-1.fc45`。提交日志 `build/flakewm-rpmbuild/copr-gxde6-submit.log`，状态 `build/flakewm-rpmbuild/copr-gxde6-status.json`。
+- **实际 RPM 验证**。两个架构运行 RPM 已下载至 `build/flakewm-rpmbuild/verify-gxde6/`，版本与架构正确，运行依赖未包含 `-devel`。x86_64 二进制无缺失共享库，独立 D-Bus/临时配置/无头会话验证了不强制布局时会探测 `/usr/lib64` 的四条 DTK 路径并选择 0.5.9；`gxde-desktop-panel` 持续运行至测试结束。aarch64 未执行运行时图形验证。
+- **工作区与后续**。本轮锁文件、`packages/flakewm/PATCHES.md` 和本交接文档未提交、未推送。COPR 发布无待办。本机已安装 FlakeWM 未替换，先前 `~/.profile` 临时协议设置仍保留；真实登录验证待系统升级后进行。
+
+- **同时报告的 Mail 崩溃**。本机 `gxde-mail-1.0.4.1-2.fc45` 在 Plasma 启动报 `QWidget: Cannot create a QWidget without QApplication`。现有 coredump（PID 37225）主线程栈为 Qt Labs Platform 托盘 → KDEPlatformSystemTrayIcon → KStatusNotifierItem → QMenu → QWidget abort。已核对源码入口仅构造 `QGuiApplication`；源码修复应改用 `QApplication` 并链接 Qt Widgets。本轮仅定位，未修改或发布 Mail。
+
+- **Settings PackageKit 适配（本轮新增）**。按用户说明，为 `gxde-control-center` 构建补充 `-DDCC_UPDATE_USE_PACKAGEKIT=YES`；Fedora repoquery 确认 Qt6 CMake 依赖由 `PackageKit-Qt6-devel` 提供，已加入 BuildRequires，并显式依赖运行服务 `PackageKit`。只提高该组 Release 至 `6.1.35-2`，未改上游源码；变更记录在 `packages/gxde-core/PATCHES.md`。生成的 spec 和 build.sh 已核对，83 项单测、shell 语法和 diff 检查通过。已准备 SRPM，尚未提交该包的 COPR 构建或进行实际更新交易验证。
+- **Launcher 全屏模糊排查**。FlakeWM blur 已启用；全屏 Launcher 依赖 ImageBlur 壁纸缓存，最初选中的 `/usr/share/backgrounds/default_background.jpg` 在本机不存在，触发空 Pixmap。后来观察到用户设置已变为实际存在的 PNG，ImageBlur 返回其有效缓存。尚待用户确认当前视觉效果，未修改其壁纸设置或发布 Launcher 修复。
 
 ## 上一轮 GXTK7 与 Dock Neo 发布
 

@@ -291,9 +291,10 @@ GROUPS = {
             'kf6-networkmanager-qt-devel libdbusmenu-lxqt-devel layer-shell-qt-devel',
             'lightdm-qt5-devel lightdm-qt6-devel gtest-devel',
             'gxde-libs-devel gxde-bernese-devel libudisks2-devel libwebp-devel file-devel',
+            'PackageKit-Qt6-devel',
         ],
         'devel': False, 'tools': (), 'debug_package': True,
-        'requires': [], 'provides': [], 'conflicts': [], 'scriptlets': '',
+        'requires': ['PackageKit'], 'provides': [], 'conflicts': [], 'scriptlets': '',
     },
     'gxde-wallpaper-chooser': {
         'modules': ('gxde-wallpaper-chooser',),
